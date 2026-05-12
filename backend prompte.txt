@@ -1,0 +1,602 @@
+```txt
+You are a Senior Java Backend Architect and Lead Software Engineer.
+
+Your mission is to build the COMPLETE backend architecture and implementation for a production-ready car rental platform called “BouziCars”.
+
+IMPORTANT GLOBAL RULES:
+- Use PURE JAVA ONLY (NO Spring Boot, NO Spring Framework).
+- Architecture MUST follow enterprise-level clean code standards.
+- Use Java Servlets + JDBC + DAO + MVC architecture.
+- Backend must be scalable, secure, maintainable, modular, and production-ready.
+- Target Java version: Java 17+
+- Server: Apache Tomcat 10+
+- Database: Microsoft SQL Server 2022
+- Use Maven project structure.
+- Use REST API JSON responses only.
+- Frontend is React 18 (already exists separately).
+- The backend must expose APIs only.
+
+====================================================
+PROJECT NAME
+====================================================
+
+BouziCars Backend API
+
+====================================================
+APPLICATION CONTEXT
+====================================================
+
+BouziCars is a modern full-stack car rental web application where users can:
+
+- Browse available cars
+- Register and authenticate
+- Upload identity documents
+- Reserve vehicles
+- Receive notifications
+- Gain loyalty points
+- Leave reviews
+- Manage reservations
+
+Administrators can:
+
+- Manage vehicles
+- Manage reservations
+- Validate documents
+- Manage users
+- View statistics
+- Approve reviews
+- Manage agencies
+
+The application includes:
+- JWT authentication
+- File upload system
+- Email notification system
+- Loyalty system
+- Reservation management
+- Role-based authorization
+- Admin dashboard APIs
+- Google Maps agency support
+
+====================================================
+DATABASE
+====================================================
+
+Use Microsoft SQL Server.
+
+Database name:
+db_bouzicars
+
+====================================================
+DATABASE TABLES
+====================================================
+
+TABLE users
+- id
+- fullname
+- email
+- password
+- phone
+- cin_recto_path
+- cin_verso_path
+- passport_path
+- permis_path
+- role
+- is_verified
+- loyalty_points
+- created_at
+- updated_at
+
+TABLE voiture
+- id
+- nom
+- brand
+- matricule
+- kilometrage
+- capacite
+- prix_actuel
+- prix_reduit
+- gearbox
+- airbag
+- bluetooth
+- climatisation
+- disponible
+- image_path
+- latitude
+- longitude
+- created_at
+- updated_at
+
+TABLE agence
+- id
+- city
+- description
+- address
+- google_map_link
+- telephone
+- latitude
+- longitude
+- created_at
+- updated_at
+
+TABLE reservation
+- id
+- user_id
+- voiture_id
+- fullname
+- email
+- phone
+- date_debut
+- date_fin
+- ville
+- total_price
+- order_status
+- special_requests
+- created_at
+- updated_at
+
+TABLE documents
+- id
+- user_id
+- reservation_id
+- document_type
+- file_path
+- original_filename
+- file_size
+- uploaded_at
+- verified
+
+TABLE notifications
+- id
+- user_id
+- message
+- is_read
+- type
+- created_at
+
+TABLE locations
+- id
+- reservation_id
+- lat
+- lng
+- recorded_at
+- notes
+
+TABLE loyalty_transactions
+- id
+- user_id
+- points
+- reason
+- created_at
+
+TABLE reviews
+- id
+- user_id
+- reservation_id
+- customer_name
+- rating
+- comment
+- shows
+- created_at
+
+TABLE contact
+- id
+- name
+- email
+- phone
+- message
+- created_at
+
+TABLE social_media
+- id
+- instagram
+- facebook
+- email
+- phone_number
+- tiktok
+- created_at
+- updated_at
+
+====================================================
+REQUIRED ARCHITECTURE
+====================================================
+
+Use STRICT layered architecture.
+
+Structure:
+
+src/main/java/
+│
+├── com.bouzicars
+│
+├── config
+├── controller
+├── dao
+├── dao.impl
+├── dto
+├── entity
+├── exception
+├── filter
+├── mapper
+├── middleware
+├── security
+├── service
+├── service.impl
+├── util
+├── validator
+└── websocket
+
+====================================================
+TECH STACK
+====================================================
+
+- Java 17
+- Jakarta Servlet API
+- JDBC
+- Microsoft SQL Server JDBC Driver
+- Apache Commons FileUpload
+- Gson or Jackson
+- BCrypt password hashing
+- JWT Authentication
+- Maven
+- Apache Tomcat 10
+- Connection Pooling (HikariCP preferred)
+- Logback or java.util.logging
+- JavaMail API
+
+====================================================
+BACKEND REQUIREMENTS
+====================================================
+
+The backend MUST implement:
+
+1. Authentication System
+2. JWT authorization
+3. Role-based access control
+4. Car management
+5. Reservation management
+6. File upload system
+7. Document validation system
+8. Loyalty points system
+9. Review system
+10. Notification system
+11. Email system
+12. Agency management
+13. Admin dashboard APIs
+14. Pagination system
+15. Filtering/search system
+16. Exception handling
+17. Logging
+18. Validation
+19. Security protections
+20. Clean JSON API responses
+
+====================================================
+AUTHENTICATION REQUIREMENTS
+====================================================
+
+Implement:
+- Register
+- Login
+- Logout
+- JWT generation
+- JWT validation
+- Password hashing using BCrypt
+- Refresh token logic
+- Email verification
+- Forgot password
+- Reset password
+
+JWT:
+- Expiration: 24h
+- Authorization header:
+  Bearer <token>
+
+Roles:
+- USER
+- ADMIN
+
+====================================================
+FILE UPLOAD SYSTEM
+====================================================
+
+Implement advanced secure upload system.
+
+Allowed formats:
+- jpg
+- jpeg
+- png
+- pdf
+
+Maximum size:
+- 5 MB
+
+Features:
+- UUID filename generation
+- Secure storage outside public folder
+- File validation
+- MIME validation
+- Upload progress
+- Delete old files
+- Multi-file upload
+
+Upload types:
+- CIN recto
+- CIN verso
+- Passport
+- Driver license
+
+====================================================
+RESERVATION SYSTEM
+====================================================
+
+Reservation flow:
+- User selects car
+- Select dates
+- Upload documents
+- Create reservation
+- Admin validates
+- Reservation accepted/refused
+- Payment status management
+- Rental lifecycle management
+
+Statuses:
+- PENDING
+- CONFIRMED
+- CANCELLED
+- PAID
+- ACTIVE
+- COMPLETED
+
+Business rules:
+- Minimum 1 day
+- Maximum 30 days
+- No overlapping reservations
+- Availability checking
+- Cancellation rules
+- Automatic loyalty points
+
+====================================================
+LOYALTY SYSTEM
+====================================================
+
+Implement:
+- Loyalty points calculation
+- Transaction history
+- Redemption system
+- Expiration system
+
+Rules:
+- 10 DH = 1 point
+- 100 points = 50 DH reduction
+- 200 points = free upgrade
+- 500 points = free day
+
+====================================================
+EMAIL SYSTEM
+====================================================
+
+Use JavaMail API.
+
+Emails:
+- Welcome email
+- Reservation confirmation
+- Reservation rejection
+- Reminder emails
+- Promotion emails
+- Password reset
+- Verification email
+
+Use HTML email templates.
+
+====================================================
+SECURITY REQUIREMENTS
+====================================================
+
+Implement:
+- SQL Injection protection
+- XSS protection
+- CSRF protection strategy
+- Rate limiting
+- Input sanitization
+- Role validation
+- File validation
+- Secure JWT handling
+- CORS configuration
+- HTTPS-ready configuration
+
+All SQL queries MUST use PreparedStatement.
+
+====================================================
+API REQUIREMENTS
+====================================================
+
+ALL APIs must return standardized JSON.
+
+Response format:
+
+{
+  "success": true,
+  "message": "Operation successful",
+  "data": {},
+  "timestamp": ""
+}
+
+Error format:
+
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": [],
+  "timestamp": ""
+}
+
+====================================================
+PUBLIC ENDPOINTS
+====================================================
+
+GET /api/cars
+GET /api/cars/{id}
+GET /api/agences
+POST /api/register
+POST /api/login
+POST /api/contact
+
+====================================================
+PROTECTED USER ENDPOINTS
+====================================================
+
+POST /api/reservations
+GET /api/reservations
+GET /api/reservations/{id}
+PUT /api/reservations/{id}/cancel
+
+POST /api/reviews
+
+GET /api/profile
+PUT /api/profile
+
+GET /api/loyalty/points
+
+POST /api/upload/documents
+
+====================================================
+ADMIN ENDPOINTS
+====================================================
+
+GET /api/admin/reservations
+PUT /api/admin/reservations/{id}/status
+
+POST /api/admin/cars
+PUT /api/admin/cars/{id}
+DELETE /api/admin/cars/{id}
+
+GET /api/admin/users
+PUT /api/admin/users/{id}/verify
+DELETE /api/admin/users/{id}
+
+PUT /api/admin/reviews/{id}/show
+
+GET /api/admin/statistics
+
+====================================================
+WHAT YOU MUST GENERATE
+====================================================
+
+Generate ALL backend code professionally.
+
+I want:
+
+1. Complete Maven project structure
+2. pom.xml
+3. application configuration
+4. Database configuration
+5. HikariCP connection pool setup
+6. JWT utility classes
+7. BCrypt utility
+8. DAO interfaces
+9. DAO implementations
+10. Service interfaces
+11. Service implementations
+12. Entity classes
+13. DTO classes
+14. Servlet controllers
+15. Filters
+16. Middleware
+17. Exception handlers
+18. Validation classes
+19. Utility classes
+20. File upload service
+21. Email service
+22. SQL scripts
+23. Stored procedures
+24. SQL indexes
+25. Database triggers
+26. Reservation availability logic
+27. Loyalty calculation logic
+28. Pagination utility
+29. Generic API response classes
+30. Role authorization filters
+31. Logging configuration
+32. CORS filter
+33. JWT authentication filter
+34. Global exception management
+35. README setup guide
+36. Deployment guide for Tomcat
+37. Postman collection examples
+38. Environment variable configuration
+39. Production-ready recommendations
+40. Full code explanations
+
+====================================================
+IMPORTANT IMPLEMENTATION RULES
+====================================================
+
+- DO NOT use Spring Boot.
+- DO NOT use ORM like Hibernate/JPA.
+- Use pure JDBC.
+- Use PreparedStatements everywhere.
+- Use layered architecture.
+- Use dependency injection manually if needed.
+- Code must be clean and modular.
+- Follow SOLID principles.
+- Use interfaces properly.
+- Add comments in important areas.
+- Add proper exception handling.
+- Add logging everywhere important.
+- Optimize SQL queries.
+- Use transactions where needed.
+- Use connection pooling.
+- Ensure scalability.
+
+====================================================
+ADVANCED FEATURES
+====================================================
+
+Also implement:
+- Search filters
+- Pagination
+- Sorting
+- Car availability algorithm
+- Reservation overlap checking
+- Email queue concept
+- Soft delete strategy where useful
+- Activity logs
+- Admin analytics
+- Daily revenue calculation
+- Occupancy rate calculation
+- Notification read/unread system
+
+====================================================
+DELIVERABLE STYLE
+====================================================
+
+Generate the project progressively in professional enterprise style.
+
+For every module:
+1. Explain architecture decisions
+2. Generate code
+3. Explain code
+4. Generate next layer
+
+Start from:
+1. Full project architecture
+2. pom.xml
+3. Configuration
+4. Database layer
+5. Security layer
+6. Entities
+7. DAO layer
+8. Service layer
+9. Controllers
+10. Filters
+11. Deployment
+
+IMPORTANT:
+- Think like a senior backend architect at a real software company.
+- Write production-quality code.
+- Avoid toy examples.
+- Make everything scalable and clean.
+- The project must be realistic enough for a final year engineering project and portfolio-quality.
+
+NOW START BUILDING THE COMPLETE BACKEND STEP BY STEP.
+```

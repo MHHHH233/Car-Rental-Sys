@@ -1,0 +1,459 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   BouziCars — Design System v2
+   Bold. Clean. Premium.
+   ============================================================ */
+
+@theme {
+  /* Primary — Vivid Blue */
+  --color-primary-50:  #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* Accent — Warm Orange */
+  --color-accent-50:  #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+  --color-accent-900: #7c2d12;
+
+  /* Neutrals — Clean Slate */
+  --color-neutral-50:  #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px -1px rgba(0,0,0,0.10);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -2px rgba(0,0,0,0.10);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.10), 0 4px 6px -4px rgba(0,0,0,0.10);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.10), 0 8px 10px -6px rgba(0,0,0,0.10);
+  --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0,0,0,0.05);
+
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+}
+
+/* ============================================================
+   CSS Variables — Light Mode (default)
+   ============================================================ */
+:root {
+  --bg-app:       #f1f5f9;
+  --bg-primary:   #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary:  #f1f5f9;
+  --bg-elevated:  #ffffff;
+  --bg-card:      #ffffff;
+  --bg-glass:     rgba(255,255,255,0.85);
+  --sidebar-bg:   #0f172a;
+
+  --text-main:      #0f172a;
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #475569;
+  --text-tertiary:  #94a3b8;
+  --text-ghost:     #94a3b8;
+
+  --border-subtle:   #e2e8f0;
+  --border-strong:   #cbd5e1;
+  --border-primary:  #e2e8f0;
+  --border-secondary:#f1f5f9;
+
+  --accent-main:  #2563eb;
+  --accent-hover: #1d4ed8;
+
+  --nav-height: 68px;
+  --sidebar-width: 256px;
+  --sidebar-collapsed: 68px;
+}
+
+[data-theme="dark"] {
+  --bg-app:       #0f172a;
+  --bg-primary:   #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary:  #1e293b;
+  --bg-elevated:  #1e293b;
+  --bg-card:      #1e293b;
+  --bg-glass:     rgba(15,23,42,0.85);
+  --sidebar-bg:   #0a0f1e;
+
+  --text-main:      #f8fafc;
+  --text-primary:   #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #94a3b8;
+  --text-tertiary:  #64748b;
+  --text-ghost:     #64748b;
+
+  --border-subtle:   #1e293b;
+  --border-strong:   #334155;
+  --border-primary:  #334155;
+  --border-secondary:#1e293b;
+
+  --accent-main:  #3b82f6;
+  --accent-hover: #60a5fa;
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+button { cursor: pointer; border: none; background: none; }
+
+/* ============================================================
+   Custom Scrollbar
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* ============================================================
+   Semantic Utility Classes
+   (used throughout components — must be explicit)
+   ============================================================ */
+
+/* Text */
+.text-main      { color: var(--text-main) !important; }
+.text-muted     { color: var(--text-muted) !important; }
+.text-ghost     { color: var(--text-ghost) !important; }
+.text-foreground{ color: var(--text-main) !important; }
+
+/* Backgrounds */
+.bg-app      { background-color: var(--bg-app); }
+.bg-surface  { background-color: var(--bg-secondary); }
+.bg-elevated { background-color: var(--bg-elevated); }
+
+/* Backgrounds (semantic) */
+.bg-tertiary { background-color: var(--bg-tertiary); }
+
+/* Borders */
+.border-subtle        { border-color: var(--border-subtle) !important; }
+.border-strong        { border-color: var(--border-strong) !important; }
+.border-border        { border-color: var(--border-primary) !important; }
+.border-border-subtle { border-color: var(--border-subtle) !important; }
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.container-wide {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-wide { padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+@media (min-width: 1280px) {
+  .container-wide { padding-left: 3rem; padding-right: 3rem; }
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-narrow { padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.08), 0 1px 2px -1px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 12px 0 rgba(0,0,0,0.10), 0 2px 6px -1px rgba(0,0,0,0.06);
+}
+
+.surface-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.08), 0 1px 2px -1px rgba(0,0,0,0.05);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+}
+.surface-card:hover {
+  box-shadow: 0 8px 24px 0 rgba(37,99,235,0.08), 0 2px 8px -1px rgba(0,0,0,0.06);
+  border-color: #bfdbfe;
+}
+
+/* Glass */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+.glass-nav {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 8px 0 rgba(0,0,0,0.06);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.375rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-lg);
+  transition: all 0.18s ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(37,99,235,0.3), 0 1px 2px rgba(37,99,235,0.2);
+}
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-strong);
+}
+.btn-secondary:hover {
+  background: var(--bg-tertiary);
+  border-color: #94a3b8;
+}
+
+.ghost-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem 0.75rem;
+}
+.ghost-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+}
+
+.btn-accent {
+  background: #ea580c;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(234,88,12,0.3);
+}
+.btn-accent:hover {
+  background: #c2410c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234,88,12,0.35);
+}
+
+/* ============================================================
+   Form Elements
+   ============================================================ */
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+  appearance: none;
+}
+.input-field:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+.input-field::placeholder { color: var(--text-ghost); }
+
+.input-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.01em;
+}
+
+.input-error { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.12) !important; }
+.error-text  { font-size: 0.75rem; color: #ef4444; margin-top: 0.35rem; font-weight: 500; }
+
+/* ============================================================
+   Badges
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-pending   { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.badge-confirmed { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.badge-active    { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.badge-completed { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.badge-cancelled { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* ============================================================
+   Skeleton Loading
+   ============================================================ */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+.skeleton, .skeleton-box {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--border-subtle) 50%, var(--bg-secondary) 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-lg);
+}
+
+/* ============================================================
+   Dividers
+   ============================================================ */
+.divider-gradient {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border-subtle), transparent);
+}
+
+/* ============================================================
+   Bento Grid
+   ============================================================ */
+.bento-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+/* ============================================================
+   Scrollbar Hide
+   ============================================================ */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ============================================================
+   Third-party Overrides
+   ============================================================ */
+.react-datepicker-wrapper { width: 100%; }
+.leaflet-container { z-index: 0; }
+.Toastify__toast {
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ============================================================
+   Section Utilities
+   ============================================================ */
+.section-light { background-color: #ffffff; }
+.section-tinted { background-color: var(--bg-app); }
+
+/* ============================================================
+   Stat Card (admin/dashboard)
+   ============================================================ */
+.stat-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  color: #2563eb;
+  transition: background 0.2s;
+}
+
+/* ============================================================
+   Admin Sidebar
+   ============================================================ */
+.admin-sidebar {
+  background: #0f172a;
+  border-right: 1px solid #1e293b;
+}
+.admin-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #94a3b8;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.admin-sidebar-link:hover { background: rgba(255,255,255,0.06); color: #e2e8f0; }
+.admin-sidebar-link.active { background: rgba(37,99,235,0.2); color: #93c5fd; }

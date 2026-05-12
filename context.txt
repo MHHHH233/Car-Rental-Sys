@@ -1,0 +1,497 @@
+CONTEXTE DE L'APPLICATION BOUZICARS
+DESCRIPTION GÉNÉRALE
+BouziCars est une application web full-stack de location de voitures permettant aux clients de réserver des véhicules en ligne et aux administrateurs de gérer la flotte automobile, les réservations et les documents d'identité. L'application se distingue par son système d'upload intelligent de documents (CIN recto/verso, permis de conduire, passeport) et son programme de fidélité innovant.
+
+ACTEURS PRINCIPALUX
+1. CLIENT (Utilisateur non connecté)
+
+Peut consulter le catalogue des voitures disponibles
+
+Peut voir les prix et les détails des véhicules
+
+Peut voir les agences sur Google Maps
+
+DOIT s'inscrire ou se connecter pour faire une réservation
+
+2. CLIENT CONNECTÉ (Utilisateur authentifié)
+
+Peut réserver une voiture
+
+Peut uploader ses documents (CIN, passeport, permis)
+
+Peut voir l'historique de ses réservations
+
+Peut annuler une réservation
+
+Peut laisser un avis après location
+
+Accumule des points de fidélité (10% du montant = points)
+
+Reçoit des notifications email (confirmation, rappels, promotions)
+
+Peut modifier son profil
+
+3. ADMINISTRATEUR
+
+Peut ajouter, modifier, supprimer des voitures
+
+Peut gérer les réservations (accepter, refuser, consulter)
+
+Peut gérer les utilisateurs (ajouter, modifier, supprimer, vérifier)
+
+Peut approuver ou refuser les documents uploadés
+
+Peut consulter les statistiques (chiffre d'affaire, taux d'occupation)
+
+Peut gérer les avis clients (afficher ou masquer)
+
+Peut modifier les informations des agences
+
+FLUX DE TRAVAIL PRINCIPAL
+FLUX 1 : INSCRIPTION ET CRÉATION DE COMPTE
+
+Client arrive sur la page d'accueil
+
+Clique sur "S'inscrire" ou "Login"
+
+Remplit le formulaire d'inscription (nom, email, mot de passe, téléphone)
+
+Validation côté frontend (React Hook Form + Yup)
+
+Envoi des données au backend via POST /api/register
+
+Backend vérifie si l'email existe déjà
+
+Hachage du mot de passe avec BCrypt
+
+Enregistrement dans la table users avec rôle 'user' par défaut
+
+Envoi d'un email de bienvenue avec lien de vérification
+
+Client reçoit email et clique sur lien pour vérifier son compte
+
+FLUX 2 : CONNEXION ET AUTHENTIFICATION
+
+Client entre email et mot de passe
+
+Backend vérifie les identifiants dans la table users
+
+Si valide, génère un token JWT (expiration 24h)
+
+Le token est stocké dans localStorage (frontend)
+
+Le rôle (user/admin) est stocké dans le contexte React
+
+Redirection vers le tableau de bord ou page d'accueil
+
+Les requêtes suivantes incluent le token dans le header Authorization
+
+FLUX 3 : RECHERCHE DE VOITURES DISPONIBLES
+
+Client accède à la page "Nos voitures"
+
+Filtre par dates (date début, date fin), marque, prix, type de boîte
+
+Frontend envoie GET /api/cars/available avec paramètres
+
+Backend exécute requête SQL avec JOIN pour exclure voitures réservées
+
+Retourne la liste des voitures disponibles au format JSON
+
+Frontend affiche les voitures avec cartes (prix, image, caractéristiques)
+
+Client peut cliquer sur une voiture pour voir les détails
+
+FLUX 4 : RÉSERVATION D'UNE VOITURE AVEC UPLOAD DE DOCUMENTS
+
+Client sélectionne une voiture et clique "Réserver"
+
+Remplit le formulaire de réservation (nom, dates, lieu de retrait)
+
+UPLOAD DES DOCUMENTS OBLIGATOIRE :
+
+CIN recto (fichier image ou PDF)
+
+CIN verso (fichier image ou PDF)
+
+OU Passeport (si pas de CIN)
+
+OU Permis de conduire (obligatoire)
+
+Frontend utilise multipart/form-data pour envoyer fichiers + données
+
+Backend (FileUploadService) reçoit les fichiers :
+
+Valide les extensions (jpg, png, pdf)
+
+Valide la taille max (5 Mo par fichier)
+
+Sauvegarde dans dossier backend/uploads/<timestamp>/
+
+Génère nom unique (UUID + extension originale)
+
+Enregistrement dans table reservation avec status 'PENDING'
+
+Enregistrement des chemins fichiers dans table documents
+
+Envoi email au client : "Votre réservation est en attente de validation"
+
+Notification à l'admin (table notifications)
+
+Client voit page confirmation avec ID de réservation
+
+FLUX 5 : VALIDATION ADMIN D'UNE RÉSERVATION
+
+Admin se connecte et accède au dashboard
+
+Admin voit liste des réservations en attente (order_status = 'PENDING')
+
+Admin clique sur une réservation pour voir les détails
+
+Admin peut télécharger/visualiser les documents uploadés
+
+Admin a deux options :
+
+Accepter → order_status devient 'CONFIRMED'
+
+Refuser → order_status devient 'CANCELLED' + champ raison
+
+Si acceptée :
+
+La voiture devient indisponible pour les dates choisies
+
+Email envoyé au client avec confirmation + instructions
+
+Notifications push (si implémenté)
+
+Si refusée :
+
+Email envoyé au client avec motif
+
+Client peut recommencer avec documents corrects
+
+FLUX 6 : PAIEMENT ET CONFIRMATION FINALE
+
+Réservation acceptée → client doit payer (intégration future Stripe)
+
+Client paie en ligne ou en agence au retrait
+
+Statut passe à 'PAID' après paiement
+
+Client reçoit email avec QR code ou code de confirmation
+
+Le jour de la location, client présente son code et ses documents originaux
+
+Agent en agence vérifie et remet les clés
+
+Statut passe à 'ACTIVE'
+
+FLUX 7 : RETOUR DE VOITURE ET ÉVALUATION
+
+Client retourne la voiture à la date prévue ou en avance
+
+Agent vérifie l'état, le kilométrage, le carburant
+
+S'il y a des dégâts, calcul des frais supplémentaires
+
+Statut passe à 'COMPLETED'
+
+Client reçoit email de satisfaction + lien pour laisser un avis
+
+Client peut noter de 1 à 5 étoiles et laisser commentaire
+
+Points de fidélité ajoutés automatiquement (10% du montant)
+
+Client voit ses points dans son profil
+
+FLUX 8 : PROGRAMME DE FIDÉLITÉ
+
+Client accumule des points à chaque réservation complétée
+
+10 DH dépensés = 1 point (arrondi supérieur)
+
+Points visibles dans le tableau de bord client
+
+Client peut échanger ses points contre :
+
+100 points = 50 DH de réduction sur prochaine location
+
+200 points = upgrade gratuit vers catégorie supérieure
+
+500 points = une journée gratuite
+
+Points expirent au bout de 12 mois
+
+Système géré via table loyalty_transactions
+
+FLUX 9 : GÉOLOCALISATION DES AGENCES
+
+Client consulte page "Nos agences"
+
+Intégration Google Maps API
+
+Affichage de marqueurs pour chaque agence
+
+Client clique sur un marqueur → infobulle avec adresse, téléphone
+
+Client peut obtenir l'itinéraire depuis sa position actuelle
+
+Pour chaque réservation, client choisit l'agence de retrait
+
+Admin peut modifier les coordonnées GPS des agences
+
+FLUX 10 : NOTIFICATIONS EMAIL AUTOMATIQUES (table notifications)
+
+Déclencheurs d'envoi d'email :
+
+Confirmation d'inscription
+
+Validation de réservation (par admin)
+
+Rappel 24h avant début de location
+
+Rappel 24h avant fin de location
+
+Offre promotionnelle (admin peut envoyer en masse)
+
+Annulation de réservation
+
+Changement de statut de documents
+
+DÉTAILS TECHNIQUES
+BACKEND (JAVA)
+
+Serveur : Apache Tomcat 10+ ou serveur HTTP embarqué (simple)
+
+Architecture : Servlets classiques (pas de Spring Boot)
+
+Patron de conception : MVC (Modèle-Vue-Contrôleur)
+
+DAO (Data Access Object) pour chaque entité
+
+Connection Pool pour gérer les connexions SQL Server
+
+Gestion des sessions avec HttpSession ou JWT
+
+Upload fichiers via Apache Commons FileUpload
+
+BASE DE DONNÉES (SQL SERVER)
+
+Moteur : Microsoft SQL Server 2022
+
+Authentification : Mode mixte (Windows + SQL)
+
+10 tables avec relations étrangères
+
+Triggers pour mise à jour automatique (ex: disponibilité voiture)
+
+Procédures stockées (calcul prix, vérification disponibilité, points fidélité)
+
+Index sur colonnes fréquemment recherchées (email, dates, statut)
+
+FRONTEND (REACT)
+
+Framework : React 18 avec Vite (build rapide)
+
+Gestion d'état : Context API (authentification, panier)
+
+Routing : React Router DOM v6
+
+Formulaires : React Hook Form + validation Yup
+
+Requêtes HTTP : Axios avec intercepteurs pour token JWT
+
+UI Library : Tailwind CSS ou Bootstrap
+
+Maps : @react-google-maps/api
+
+Notifications : react-toastify (toasts)
+
+Upload de fichiers : Input custom avec prévisualisation
+
+API ENDPOINTS (REST JSON)
+
+PUBLICS (sans authentification)
+
+GET /api/cars → liste voitures disponibles
+
+GET /api/cars/{id} → détail voiture
+
+GET /api/agences → liste agences
+
+POST /api/login → authentification
+
+POST /api/register → inscription
+
+PROTÉGÉS (authentification requise)
+
+POST /api/reservation → créer réservation + upload docs
+
+GET /api/reservations → historique client
+
+GET /api/reservations/{id} → détails réservation
+
+PUT /api/reservations/{id}/cancel → annulation
+
+POST /api/review → laisser avis
+
+GET /api/profile → profil utilisateur
+
+PUT /api/profile → modifier profil
+
+GET /api/loyalty/points → consulter points
+
+ADMIN UNIQUEMENT (role = admin)
+
+GET /api/admin/reservations → toutes réservations
+
+PUT /api/admin/reservations/{id}/status → accepter/refuser
+
+POST /api/admin/cars → ajouter voiture
+
+PUT /api/admin/cars/{id} → modifier voiture
+
+DELETE /api/admin/cars/{id} → supprimer voiture
+
+GET /api/admin/users → lister utilisateurs
+
+PUT /api/admin/users/{id}/verify → vérifier documents
+
+DELETE /api/admin/users/{id} → supprimer utilisateur
+
+PUT /api/admin/reviews/{id}/show → approuver avis
+
+CONTRAINTES ET RÈGLES MÉTIER
+Un client ne peut pas réserver sans avoir uploadé au moins un document d'identité valide
+
+Les documents sont conservés pour les futures réservations (gain de temps)
+
+La durée minimale de location est de 1 journée
+
+La durée maximale est de 30 jours (au-delà → contacter l'agence)
+
+Âge minimum du conducteur : 21 ans
+
+Permis de conduire obligatoire depuis au moins 2 ans
+
+Annulation gratuite jusqu'à 48h avant le début
+
+Annulation à moins de 48h → frais de 50% du montant
+
+No-show (pas de présentation) → perte totale du montant
+
+Limite de kilométrage : 250 km/jour (frais supplémentaire au-delà)
+
+1 point sur permis = majoration de 10% sur le prix
+
+Plus de 6 points = refus de location
+
+CAS D'USAGE PARTICULIERS
+CAS 1 : PREMIÈRE RÉSERVATION
+Client non inscrit remplit formulaire de réservation → mot de passe généré automatiquement → email envoyé avec identifiants → client connecté automatiquement → réservation en attente de validation
+
+CAS 2 : CLIENT EXISTANT AVEC DOCUMENTS
+Client connecté réserve → système charge documents déjà uploadés → client confirme ou remplace → pas besoin de réuploader → gain de temps
+
+CAS 3 : REFUS DE DOCUMENTS
+Admin refuse documents → email explique motif → client reçoit notification → client peut télécharger nouveaux documents → admin revérifie
+
+CAS 4 : PROLONGATION DE LOCATION
+Client connecté demande prolongation → vérification disponibilité voiture → calcul supplément à payer → validation admin → nouvelle date_fin
+
+CAS 5 : VOITURE DE REMPLACEMENT
+Voiture réservée devient indisponible (panne) → admin propose autre voiture → client accepte ou refuse → remboursement si refus
+
+CAS 6 : PARRAINAGE
+Client parraine un ami → ami utilise code promo → parrain reçoit 200 points → ami reçoit 100 points
+
+SÉCURITÉ
+Mots de passe hashés avec BCrypt (salt 10)
+
+Tokens JWT expirant après 24h
+
+Validation des inputs côté frontend ET backend (contre les injections SQL)
+
+PreparedStatements pour toutes les requêtes SQL
+
+Vérification des rôles sur chaque endpoint admin
+
+Limitation de taille des fichiers uploadés (5 Mo)
+
+Types de fichiers autorisés (jpg, jpeg, png, pdf)
+
+Renommage automatique des fichiers pour éviter collisions
+
+Stockage des documents hors du répertoire web (pas accessible directement)
+
+HTTPS en production (Let's Encrypt)
+
+PERFORMANCES
+Pagination sur listes (20 éléments par page)
+
+Lazy loading des images voitures
+
+Mise en cache des requêtes fréquentes (annonces, disponibilité)
+
+Index sur colonnes de recherche (email, dates, statut)
+
+Compression Gzip pour réponses JSON
+
+Debouncing sur recherche en temps réel
+
+FLUX COMPLET (USER STORY TYPICAL)
+Client arrive sur bouzicars.com
+
+Consulte les voitures disponibles sans se connecter
+
+Choisit une Mercedes Classe C pour 5 jours (01/06 au 05/06)
+
+Clique sur "Réserver" → redirigé vers login/inscription
+
+Client s'inscrit (Jean Dupont, jean@email.com, 0612345678)
+
+Email de bienvenue envoyé → client vérifie son compte
+
+Client retourne sur la voiture → rempli formulaire réservation
+
+Upload CIN recto (carte-nationale.jpg) et permis (permis.pdf)
+
+Confirme → réservation en attente (PENDING)
+
+Admin reçoit notification → consulte documents → valide
+
+Client reçoit email "Réservation confirmée" avec QR code
+
+Client paie en ligne (Stripe) → statut PAID
+
+24h avant location → email rappel
+
+01/06 client se rend à l'agence de Rabat
+
+Présente QR code et documents originaux → récupère les clés
+
+Location de 5 jours → 5ème jour retourne voiture
+
+Agent vérifie → tout est OK → statut COMPLETED
+
+Client reçoit email demande d'avis → laisse 5 étoiles
+
+Client gagne 400 points (réservation 4000 DH = 400 points)
+
+Client revient 2 mois plus tard → utilise 200 points pour upgrade
+
+Client devient fidèle et recommande BouziCars
+
+POUR RÉSUMER
+BouziCars est une plateforme de location de voitures moderne avec :
+
+✅ Upload intelligent de documents (CIN, passeport, permis)
+✅ Système de validation admin fiable
+✅ Programme de fidélité motivant
+✅ Géolocalisation des agences
+✅ Notifications email automatisées
+✅ API REST sécurisée (JWT + rôles)
+✅ Interface React réactive et intuitive
+✅ Base de données relationnelle bien structurée
+
+Valeur ajoutée : Rapidité de réservation, transparence, sécurité des documents, expérience utilisateur fluide, et fidélisation client.
