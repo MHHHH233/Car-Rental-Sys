@@ -18,8 +18,9 @@ public class VoitureDaoImpl implements VoitureDao {
     @Override
     public Voiture save(Voiture voiture) {
         String sql = "INSERT INTO voiture (nom, brand, matricule, kilometrage, capacite, prix_actuel, prix_reduit, " +
-                     "gearbox, airbag, bluetooth, climatisation, disponible, image_path, latitude, longitude) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                     "gearbox, fuel_type, airbag, bluetooth, climatisation, disponible, image_path, inside_image_path, " +
+                     "insurance_image_path, rc_book_image_path, description, latitude, longitude) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             
@@ -40,6 +41,9 @@ public class VoitureDaoImpl implements VoitureDao {
             }
         } catch (SQLException e) {
             logger.error("Error saving voiture: {}", e.getMessage());
+            if (e.getErrorCode() == 2627 || e.getErrorCode() == 2601) {
+                throw new RuntimeException("A car with this registration number already exists.");
+            }
             throw new RuntimeException("Database error saving voiture", e);
         }
     }
@@ -75,17 +79,21 @@ public class VoitureDaoImpl implements VoitureDao {
     @Override
     public boolean update(Voiture voiture) {
         String sql = "UPDATE voiture SET nom = ?, brand = ?, matricule = ?, kilometrage = ?, capacite = ?, " +
-                     "prix_actuel = ?, prix_reduit = ?, gearbox = ?, airbag = ?, bluetooth = ?, climatisation = ?, " +
-                     "disponible = ?, image_path = ?, latitude = ?, longitude = ?, updated_at = GETDATE() WHERE id = ?";
+                     "prix_actuel = ?, prix_reduit = ?, gearbox = ?, fuel_type = ?, airbag = ?, bluetooth = ?, climatisation = ?, " +
+                     "disponible = ?, image_path = ?, inside_image_path = ?, insurance_image_path = ?, " +
+                     "rc_book_image_path = ?, description = ?, latitude = ?, longitude = ?, updated_at = GETDATE() WHERE id = ?";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             
             setVoiturePreparedStatement(stmt, voiture);
-            stmt.setInt(16, voiture.getId());
+            stmt.setInt(21, voiture.getId());
 
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
             logger.error("Error updating voiture: {}", e.getMessage());
+            if (e.getErrorCode() == 2627 || e.getErrorCode() == 2601) {
+                throw new RuntimeException("A car with this registration number already exists.");
+            }
             return false;
         }
     }
@@ -133,6 +141,48 @@ public class VoitureDaoImpl implements VoitureDao {
         }
     }
 
+    @Override
+    public boolean updateInsideImagePath(int id, String insideImagePath) {
+        String sql = "UPDATE voiture SET inside_image_path = ?, updated_at = GETDATE() WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, insideImagePath);
+            stmt.setInt(2, id);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            logger.error("Error updating voiture inside image path: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public boolean updateInsuranceImagePath(int id, String insuranceImagePath) {
+        String sql = "UPDATE voiture SET insurance_image_path = ?, updated_at = GETDATE() WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, insuranceImagePath);
+            stmt.setInt(2, id);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            logger.error("Error updating voiture insurance image path: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public boolean updateRcBookImagePath(int id, String rcBookImagePath) {
+        String sql = "UPDATE voiture SET rc_book_image_path = ?, updated_at = GETDATE() WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, rcBookImagePath);
+            stmt.setInt(2, id);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            logger.error("Error updating voiture rc_book image path: {}", e.getMessage());
+            return false;
+        }
+    }
+
     private List<Voiture> fetchVoitures(String sql) {
         List<Voiture> voitures = new ArrayList<>();
         try (Connection conn = DatabaseConfig.getConnection();
@@ -157,13 +207,18 @@ public class VoitureDaoImpl implements VoitureDao {
         stmt.setBigDecimal(6, voiture.getPrixActuel());
         stmt.setBigDecimal(7, voiture.getPrixReduit());
         stmt.setString(8, voiture.getGearbox());
-        stmt.setBoolean(9, voiture.isAirbag());
-        stmt.setBoolean(10, voiture.isBluetooth());
-        stmt.setBoolean(11, voiture.isClimatisation());
-        stmt.setBoolean(12, voiture.isDisponible());
-        stmt.setString(13, voiture.getImagePath());
-        stmt.setBigDecimal(14, voiture.getLatitude());
-        stmt.setBigDecimal(15, voiture.getLongitude());
+        stmt.setString(9, voiture.getFuelType());
+        stmt.setBoolean(10, voiture.isAirbag());
+        stmt.setBoolean(11, voiture.isBluetooth());
+        stmt.setBoolean(12, voiture.isClimatisation());
+        stmt.setBoolean(13, voiture.isDisponible());
+        stmt.setString(14, voiture.getImagePath());
+        stmt.setString(15, voiture.getInsideImagePath());
+        stmt.setString(16, voiture.getInsuranceImagePath());
+        stmt.setString(17, voiture.getRcBookImagePath());
+        stmt.setString(18, voiture.getDescription());
+        stmt.setBigDecimal(19, voiture.getLatitude());
+        stmt.setBigDecimal(20, voiture.getLongitude());
     }
 
     private Voiture mapResultSetToVoiture(ResultSet rs) throws SQLException {
@@ -177,11 +232,16 @@ public class VoitureDaoImpl implements VoitureDao {
         v.setPrixActuel(rs.getBigDecimal("prix_actuel"));
         v.setPrixReduit(rs.getBigDecimal("prix_reduit"));
         v.setGearbox(rs.getString("gearbox"));
+        v.setFuelType(rs.getString("fuel_type"));
         v.setAirbag(rs.getBoolean("airbag"));
         v.setBluetooth(rs.getBoolean("bluetooth"));
         v.setClimatisation(rs.getBoolean("climatisation"));
         v.setDisponible(rs.getBoolean("disponible"));
         v.setImagePath(rs.getString("image_path"));
+        v.setInsideImagePath(rs.getString("inside_image_path"));
+        v.setInsuranceImagePath(rs.getString("insurance_image_path"));
+        v.setRcBookImagePath(rs.getString("rc_book_image_path"));
+        v.setDescription(rs.getString("description"));
         v.setLatitude(rs.getBigDecimal("latitude"));
         v.setLongitude(rs.getBigDecimal("longitude"));
         

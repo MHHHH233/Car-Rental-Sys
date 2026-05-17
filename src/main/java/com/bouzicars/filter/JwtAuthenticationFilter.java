@@ -70,6 +70,7 @@ public class JwtAuthenticationFilter implements Filter {
                || path.matches(".*/api/cars(/\\d+)?(/reservations)?$")
                || path.endsWith("/api/agences")
                || path.endsWith("/api/contact")
+               || path.endsWith("/api/social-media")
                || path.matches(".*/api/reviews(/\\d+)?$")
                || path.contains("/api/uploads/"); // Serve uploaded files (car images, docs) publicly
     }

@@ -17,6 +17,7 @@ public class UserMapper {
         dto.setFullname(user.getFullname());
         dto.setEmail(user.getEmail());
         dto.setPhone(user.getPhone());
+        dto.setAvatarPath(user.getAvatarPath());
         dto.setRole(user.getRole() != null ? user.getRole().name() : null);
         dto.setVerified(user.isVerified());
         dto.setLoyaltyPoints(user.getLoyaltyPoints());

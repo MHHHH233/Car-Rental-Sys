@@ -10,7 +10,9 @@ public interface UserDao {
     Optional<User> findByEmail(String email);
     List<User> findAll();
     boolean update(User user);
+    boolean updateProfile(int id, String fullname, String phone);
     boolean delete(int id);
     boolean updateVerificationStatus(int id, boolean status);
     boolean updateLoyaltyPoints(int id, int points);
+    boolean updateAvatarPath(int id, String avatarPath);
 }

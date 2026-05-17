@@ -8,6 +8,7 @@ public class User {
     private String email;
     private String password;
     private String phone;
+    private String avatarPath;
     private String cinRectoPath;
     private String cinVersoPath;
     private String passportPath;
@@ -33,6 +34,9 @@ public class User {
 
     public String getPhone() { return phone; }
     public void setPhone(String phone) { this.phone = phone; }
+
+    public String getAvatarPath() { return avatarPath; }
+    public void setAvatarPath(String avatarPath) { this.avatarPath = avatarPath; }
 
     public String getCinRectoPath() { return cinRectoPath; }
     public void setCinRectoPath(String cinRectoPath) { this.cinRectoPath = cinRectoPath; }

@@ -9,6 +9,7 @@ public class UserDTO {
     private String fullname;
     private String email;
     private String phone;
+    private String avatarPath;
     private String role;
     private boolean isVerified;
     private int loyaltyPoints;
@@ -29,6 +30,9 @@ public class UserDTO {
 
     public String getPhone() { return phone; }
     public void setPhone(String phone) { this.phone = phone; }
+
+    public String getAvatarPath() { return avatarPath; }
+    public void setAvatarPath(String avatarPath) { this.avatarPath = avatarPath; }
 
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }

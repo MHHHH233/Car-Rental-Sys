@@ -10,7 +10,7 @@ const UserOrderDetailsModal = () => {
   );
   const dispatch = useDispatch();
 
-  if (!isOrderModalOpen || !cur) return null;
+  if (!isOrderModalOpen || !cur || !cur.bookingDetails || !cur.vehicleDetails) return null;
 
   const pickupDate = new Date(cur.bookingDetails.pickupDate);
   const dropOffDate = new Date(cur.bookingDetails.dropOffDate);
@@ -142,7 +142,7 @@ const UserOrderDetailsModal = () => {
                 <div className="flex justify-between items-end relative z-10">
                   <div className="text-slate-300 text-sm font-medium">Total Amount</div>
                   <div className="text-3xl font-black text-white">
-                    <span className="text-xl text-slate-400 mr-1 font-medium">₹</span>
+                    <span className="text-xl text-slate-400 mr-1 font-medium">MAD </span>
                     {cur.bookingDetails.totalPrice}
                   </div>
                 </div>

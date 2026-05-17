@@ -4,6 +4,8 @@ import toast, { Toaster } from "react-hot-toast";
 import { setUpdated } from "../redux/user/userSlice";
 import { useEffect } from "react";
 
+const DEFAULT_AVATAR = "https://ui-avatars.com/api/?background=0D8ABC&color=fff&size=128";
+
 const UserProfileContent = () => {
   const { email, username, profilePicture, phoneNumber, adress } = useSelector(
     (state) => state.user.currentUser
@@ -13,30 +15,33 @@ const UserProfileContent = () => {
   
   useEffect(() => {
     if (isUpdated) {
-      toast.success("Successfully updated");
+      toast.success("Profile updated successfully!");
       dispatch(setUpdated(false));
     }
   }, [isUpdated, dispatch]);
 
+  const avatarSrc = profilePicture || `${DEFAULT_AVATAR}&name=${encodeURIComponent(username || "User")}`;
+
   return (
-    <div className="px-4 mx-auto mt-12  bg-white w-full sm:px-6 lg:px-8">
+    <div className="px-4 mx-auto mt-12 bg-white w-full sm:px-6 lg:px-8">
       <Toaster />
-      <div className="bg-white md:mx-auto rounded shadow-xl w-full  overflow-hidden">
+      <div className="bg-white md:mx-auto rounded shadow-xl w-full overflow-hidden">
         <div className="h-[140px] bg-gradient-to-r from-cyan-500 to-blue-500"></div>
         <div className="px-5 py-2 flex flex-col gap-3 pb-6">
-          <div className="h-[90px] relative shadow-md w-[90px] rounded-full border-4  -mt-14 border-white">
+          <div className="h-[90px] relative shadow-md w-[90px] rounded-full border-4 -mt-14 border-white">
             <img
-              src={profilePicture}
+              src={avatarSrc}
               alt="profile_picture"
               className="w-full h-full rounded-full object-center object-cover"
+              onError={(e) => { e.currentTarget.src = DEFAULT_AVATAR; }}
             />
-            <div className="absolute bottom-0 left-[60px] z-10 ">
-              <div type="button" className=" p-3">
+            <div className="absolute bottom-0 left-[60px] z-10">
+              <div className="p-3">
                 <ProfileEdit />
               </div>
             </div>
           </div>
-          <div className="">
+          <div>
             <h3 className="text-xl text-slate-900 relative font-bold leading-6">
               {username}
             </h3>
@@ -44,14 +49,14 @@ const UserProfileContent = () => {
           </div>
           <div>
             <h4 className="text-sm font-medium leading-1 mb-2">
-              User Informations
+              User Information
             </h4>
             <div className="flex flex-col gap-y-2">
               <p className="text-sm text-gray-600">
-                Phone:{(phoneNumber && phoneNumber) || ""}
+                <span className="font-medium">Phone: </span>{phoneNumber || "—"}
               </p>
-              <p className="text-sm text-gray-600 max-w-[150px]">
-                Adress:{(adress && adress) || ""}
+              <p className="text-sm text-gray-600">
+                <span className="font-medium">Address: </span>{adress || "—"}
               </p>
             </div>
           </div>
@@ -62,3 +67,4 @@ const UserProfileContent = () => {
 };
 
 export default UserProfileContent;
+

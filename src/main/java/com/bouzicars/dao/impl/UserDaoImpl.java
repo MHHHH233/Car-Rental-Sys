@@ -106,7 +106,7 @@ public class UserDaoImpl implements UserDao {
                      "passport_path = ?, permis_path = ?, updated_at = GETDATE() WHERE id = ?";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            
+
             stmt.setString(1, user.getFullname());
             stmt.setString(2, user.getPhone());
             stmt.setString(3, user.getCinRectoPath());
@@ -123,15 +123,92 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
-    public boolean delete(int id) {
-        String sql = "DELETE FROM users WHERE id = ?";
+    public boolean updateProfile(int id, String fullname, String phone) {
+        String sql = "UPDATE users SET fullname = ?, phone = ?, updated_at = GETDATE() WHERE id = ?";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            
-            stmt.setInt(1, id);
+            stmt.setString(1, fullname);
+            stmt.setString(2, phone);
+            stmt.setInt(3, id);
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            logger.error("Error deleting user: {}", e.getMessage());
+            logger.error("Error updating profile: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public boolean updateAvatarPath(int id, String avatarPath) {
+        String sql = "UPDATE users SET avatar_path = ?, updated_at = GETDATE() WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, avatarPath);
+            stmt.setInt(2, id);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            logger.error("Error updating avatar path: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public boolean delete(int id) {
+        try (Connection conn = DatabaseConfig.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                // 1. Delete locations tied to this user's reservations
+                try (PreparedStatement stmt = conn.prepareStatement(
+                        "DELETE FROM locations WHERE reservation_id IN (SELECT id FROM reservation WHERE user_id = ?)")) {
+                    stmt.setInt(1, id);
+                    stmt.executeUpdate();
+                }
+
+                // 2. Delete documents
+                try (PreparedStatement stmt = conn.prepareStatement("DELETE FROM documents WHERE user_id = ?")) {
+                    stmt.setInt(1, id);
+                    stmt.executeUpdate();
+                }
+
+                // 3. Delete reviews
+                try (PreparedStatement stmt = conn.prepareStatement("DELETE FROM reviews WHERE user_id = ?")) {
+                    stmt.setInt(1, id);
+                    stmt.executeUpdate();
+                }
+
+                // 4. Delete loyalty transactions
+                try (PreparedStatement stmt = conn.prepareStatement("DELETE FROM loyalty_transactions WHERE user_id = ?")) {
+                    stmt.setInt(1, id);
+                    stmt.executeUpdate();
+                }
+
+                // 5. Delete notifications
+                try (PreparedStatement stmt = conn.prepareStatement("DELETE FROM notifications WHERE user_id = ?")) {
+                    stmt.setInt(1, id);
+                    stmt.executeUpdate();
+                }
+
+                // 6. Delete reservations
+                try (PreparedStatement stmt = conn.prepareStatement("DELETE FROM reservation WHERE user_id = ?")) {
+                    stmt.setInt(1, id);
+                    stmt.executeUpdate();
+                }
+
+                // 7. Finally delete the user
+                boolean success;
+                try (PreparedStatement stmt = conn.prepareStatement("DELETE FROM users WHERE id = ?")) {
+                    stmt.setInt(1, id);
+                    success = stmt.executeUpdate() > 0;
+                }
+
+                conn.commit();
+                return success;
+            } catch (SQLException e) {
+                conn.rollback();
+                logger.error("Transaction rolled back for user deletion: {}", e.getMessage());
+                return false;
+            }
+        } catch (SQLException e) {
+            logger.error("Error setting up connection for user deletion: {}", e.getMessage());
             return false;
         }
     }
@@ -173,6 +250,7 @@ public class UserDaoImpl implements UserDao {
         user.setEmail(rs.getString("email"));
         user.setPassword(rs.getString("password"));
         user.setPhone(rs.getString("phone"));
+        try { user.setAvatarPath(rs.getString("avatar_path")); } catch (SQLException ignored) {}
         user.setCinRectoPath(rs.getString("cin_recto_path"));
         user.setCinVersoPath(rs.getString("cin_verso_path"));
         user.setPassportPath(rs.getString("passport_path"));

@@ -13,4 +13,7 @@ public interface VoitureDao {
     boolean delete(int id);
     boolean updateAvailability(int id, boolean isAvailable);
     boolean updateImagePath(int id, String imagePath);
+    boolean updateInsideImagePath(int id, String insideImagePath);
+    boolean updateInsuranceImagePath(int id, String insuranceImagePath);
+    boolean updateRcBookImagePath(int id, String rcBookImagePath);
 }

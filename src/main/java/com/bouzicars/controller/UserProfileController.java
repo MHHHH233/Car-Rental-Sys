@@ -64,33 +64,53 @@ public class UserProfileController extends HttpServlet {
 
         try {
             String body = req.getReader().lines().collect(Collectors.joining(System.lineSeparator()));
-            // Parse only the fields users are allowed to change
             UserDTO incoming = JsonUtil.fromJson(body, UserDTO.class);
 
-            User existing = userDao.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found."));
+            String fullname = (incoming.getFullname() != null && !incoming.getFullname().trim().isEmpty())
+                    ? incoming.getFullname().trim() : null;
+            String phone = incoming.getPhone() != null ? incoming.getPhone().trim() : null;
 
-            // Only allow updating safe fields
-            if (incoming.getFullname() != null && !incoming.getFullname().trim().isEmpty()) {
-                existing.setFullname(incoming.getFullname().trim());
-            }
-            if (incoming.getPhone() != null) {
-                existing.setPhone(incoming.getPhone().trim());
+            if (fullname == null) {
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST,
+                    ApiErrorResponse.error("Validation Failed", List.of("fullname is required.")));
+                return;
             }
 
-            boolean updated = userDao.update(existing);
+            // Use the targeted update (name + phone only) — independent of avatar_path column
+            boolean updated = userDao.updateProfile(userId, fullname, phone);
             if (updated) {
+                // Return the refreshed user so the frontend can sync from the DB
+                Optional<User> refreshed = userDao.findById(userId);
+                Object dto = refreshed.map(UserMapper::toDTO).orElse(null);
                 JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK,
-                    ApiResponse.success("Profile updated successfully", UserMapper.toDTO(existing)));
+                    ApiResponse.success("Profile updated successfully", dto));
             } else {
                 JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                     ApiErrorResponse.error("Update Failed", List.of("Could not update profile.")));
             }
-        } catch (IllegalArgumentException e) {
-            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST,
-                ApiErrorResponse.error("Validation Failed", List.of(e.getMessage())));
         } catch (Exception e) {
             logger.error("Error updating profile", e);
+            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                ApiErrorResponse.error("Internal Server Error", List.of("An unexpected error occurred.")));
+        }
+    }
+
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        Integer userId = (Integer) req.getAttribute("userId");
+        if (userId == null) { resp.setStatus(401); return; }
+
+        try {
+            boolean success = userDao.delete(userId);
+            if (success) {
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK,
+                    ApiResponse.success("Account deleted successfully", null));
+            } else {
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_NOT_FOUND,
+                    ApiErrorResponse.error("Not Found", List.of("User not found.")));
+            }
+        } catch (Exception e) {
+            logger.error("Error deleting profile", e);
             JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                 ApiErrorResponse.error("Internal Server Error", List.of("An unexpected error occurred.")));
         }

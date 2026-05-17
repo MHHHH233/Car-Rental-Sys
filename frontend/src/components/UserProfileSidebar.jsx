@@ -44,15 +44,21 @@ const UserProfileSidebar = () => {
   const handleDelete = async () => {
     try {
       dispatch(deleteUserStart());
-      const res = await fetch(`/api/user/delete/${currentUser._id}`, {
+      const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
+      const BASE_URL = import.meta.env.VITE_PRODUCTION_BACKEND_URL || "";
+      const res = await fetch(`${BASE_URL}/api/profile`, {
         method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
       });
       const data = await res.json();
-      if (data.succes === false) {
+      if (!res.ok) {
         dispatch(deleteUserFailure(data));
         return;
       }
-      dispatch(deleteUserSuccess(data));
+      dispatch(deleteUserSuccess());
+      navigate("/signin");
     } catch (error) {
       dispatch(deleteUserFailure(error));
     }

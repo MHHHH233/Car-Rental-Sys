@@ -4,11 +4,9 @@ import {
   AllVehicles,
   AllUsers,
   AllVendors,
-  Calender,
-  ColorPicker,
   Customers,
-  Editor,
-  VenderVehicleRequests,
+  SocialMedia,
+  ContactInfo
 } from "../pages";
 import { useSelector } from "react-redux";
 import AdminHomeMain from "../pages/AdminHomeMain.jsx";
@@ -47,13 +45,12 @@ function AdminDashNew() {
               <Route path="/allProduct" element={<AllVehicles />} />
               <Route path="/allUsers" element={<AllUsers />} />
               <Route path="/allVendors" element={<AllVendors />} />
-              <Route path="/calender" element={<Calender />} />
-              <Route path="/colorPicker" element={<ColorPicker />} />
               <Route path="/customers" element={<Customers />} />
-              <Route path="/editor" element={<Editor />} />
-              <Route path="/vendorVehicleRequests" element={<VenderVehicleRequests />} />
               <Route path="/orders" element={<Bookings />} />
-
+              
+              {/* New Dynamic Site Settings Routes */}
+              <Route path="/socialMedia" element={<SocialMedia />} />
+              <Route path="/contactInfo" element={<ContactInfo />} />
             </Routes>
           </div>
         </div>

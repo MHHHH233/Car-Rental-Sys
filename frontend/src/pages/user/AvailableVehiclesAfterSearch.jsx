@@ -83,7 +83,7 @@ const AvailableVehiclesAfterSearch = () => {
                       </h2>
 
                       <div className="text-[14px]  flex flex-col items-end">
-                        <p className="font-semibold">{cur.price}</p>
+                        <p className="font-semibold">MAD {cur.price}</p>
                         <div className="text-[6px] relative bottom-[3px]">
                           Per Day
                         </div>

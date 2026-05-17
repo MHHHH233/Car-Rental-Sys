@@ -4,22 +4,19 @@ import { Controller, useForm } from "react-hook-form";
 import { MenuItem } from "@mui/material";
 import TextField from "@mui/material/TextField";
 import { useEffect } from "react";
-import { setData, setFilteredData, setPriceHightoLow, setPriceLowtoHigh, setYearAscending, setYearDecending } from "../redux/user/sortfilterSlice";
+import { setData, setFilteredData, setPriceHightoLow, setPriceLowtoHigh } from "../redux/user/sortfilterSlice";
 
 const Sort = () => {
   const {userAllVehicles,allVariants} = useSelector(state => state.userListVehicles)
   const dispatch = useDispatch();
   const { handleSubmit, control  } = useForm({
     defaultValues:{
-      price:'',
-      year:''
-      
+      price:''
     }
   });
 
   const handleInputChange = (e) => {
-
-    if (e === "undefined") {
+    if (e === "undefined" || e === "") {
       dispatch(setData(userAllVehicles))
     }
     else if(e === "lowtohigh"){
@@ -27,12 +24,6 @@ const Sort = () => {
     }
     else if(e ===  "hightolow"){
         dispatch(setPriceHightoLow())
-    }
-    else if(e === "yearAscending"){
-        dispatch(setYearAscending())
-    }
-    else if(e === "yearDecending"){
-        dispatch(setYearDecending())
     }
   };
 
@@ -55,43 +46,16 @@ const Sort = () => {
                   {...field}
                   id="price"
                   select
-                  label="Price"
-                  // error={Boolean(field.value == "")}
+                  label="Sort by Price"
                   sx={{ m: 1, width: 150 ,borderRadius:"400px"}}
-                  
                   onChange={(event) => {
-                    field.onChange(event); // Trigger react-hook-form's onChange function
-                    handleInputChange(event.target.value); // Custom function to handle select change
+                    field.onChange(event); 
+                    handleInputChange(event.target.value); 
                   }}
                 >
-                  <MenuItem className="bg-gray-100">None</MenuItem>
+                  <MenuItem value={""} className="bg-gray-100">None</MenuItem>
                   <MenuItem value={"lowtohigh"}>Low to High</MenuItem>
-
                   <MenuItem value={"hightolow"}>High to Low</MenuItem>
-                </TextField>
-              )}
-            ></Controller>
-
-            <Controller
-              control={control}
-              name="year"
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  id="year"
-                  select
-                  label="Year"
-                  // error={Boolean(field.value == "")}
-                  sx={{ m: 1, width: 150 }}
-                  onChange={(event) => {
-                    field.onChange(event); // Trigger react-hook-form's onChange function
-                    handleInputChange(event.target.value); // Custom function to handle select change
-                  }}
-                >
-                  <MenuItem className="bg-gray-100" >None</MenuItem>
-                  <MenuItem value={"yearAscending"}>low to high</MenuItem>
-
-                  <MenuItem value={"yearDecending"}>high to low</MenuItem>
                 </TextField>
               )}
             ></Controller>

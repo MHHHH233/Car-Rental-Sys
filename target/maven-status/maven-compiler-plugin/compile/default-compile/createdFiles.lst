@@ -48,6 +48,7 @@ com\bouzicars\entity\User.class
 com\bouzicars\controller\ContactController.class
 com\bouzicars\dto\UserDTO.class
 com\bouzicars\controller\AgenceController.class
+com\bouzicars\controller\ProfileAvatarController.class
 com\bouzicars\dao\UserDao.class
 com\bouzicars\service\ReservationService.class
 com\bouzicars\controller\AdminReviewController.class
@@ -55,6 +56,7 @@ com\bouzicars\entity\Document.class
 com\bouzicars\service\LoyaltyService.class
 com\bouzicars\controller\LocationController.class
 com\bouzicars\dao\LoyaltyDao.class
+TestJson.class
 com\bouzicars\controller\AdminCarController.class
 com\bouzicars\dto\RegisterRequest.class
 com\bouzicars\dao\impl\AgenceDaoImpl.class

@@ -21,3 +21,616 @@
 2026-05-17 14:11:47.781 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/reservations
 2026-05-17 14:14:57.458 [Catalina-utility-1] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
 2026-05-17 14:14:57.689 [Catalina-utility-1] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 15:40:02.400 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 15:40:03.056 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 16:37:20.999 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 16:37:21.608 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 16:37:51.265 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 16:46:55.058 [Catalina-utility-1] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 16:46:55.328 [Catalina-utility-1] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 17:01:48.531 [Catalina-utility-2] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 17:01:48.776 [Catalina-utility-2] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 17:02:24.116 [http-nio-8081-exec-18] ERROR com.bouzicars.dao.impl.UserDaoImpl - Error updating avatar path: Invalid column name 'avatar_path'.
+2026-05-17 17:02:24.330 [http-nio-8081-exec-14] ERROR com.bouzicars.dao.impl.UserDaoImpl - Error updating user: Invalid column name 'avatar_path'.
+2026-05-17 17:02:58.728 [http-nio-8081-exec-18] ERROR com.bouzicars.dao.impl.UserDaoImpl - Error updating user: Invalid column name 'avatar_path'.
+2026-05-17 17:06:21.301 [Catalina-utility-2] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 17:06:21.538 [Catalina-utility-2] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 17:07:09.702 [http-nio-8081-exec-19] ERROR com.bouzicars.dao.impl.UserDaoImpl - Error updating avatar path: Invalid column name 'avatar_path'.
+2026-05-17 17:20:14.665 [http-nio-8081-exec-29] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 17:23:14.110 [http-nio-8081-exec-36] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 17:23:14.932 [pool-10-thread-1] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 17:36:56.969 [pool-10-thread-2] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 17:42:31.317 [pool-10-thread-3] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 18:17:24.469 [http-nio-8081-exec-31] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:31:55.809 [http-nio-8081-exec-31] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:33:17.789 [http-nio-8081-exec-32] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:33:21.802 [http-nio-8081-exec-30] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:33:55.680 [http-nio-8081-exec-33] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:34:03.286 [http-nio-8081-exec-31] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:38:11.443 [http-nio-8081-exec-33] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:38:57.964 [http-nio-8081-exec-28] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:39:11.923 [http-nio-8081-exec-30] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:42:32.338 [http-nio-8081-exec-33] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:42:43.305 [http-nio-8081-exec-37] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:44:07.498 [http-nio-8081-exec-35] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:44:20.612 [http-nio-8081-exec-28] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 18:46:24.285 [http-nio-8081-exec-33] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 18:46:24.285 [http-nio-8081-exec-33] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 18:46:48.143 [http-nio-8081-exec-31] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 18:46:48.143 [http-nio-8081-exec-31] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 18:47:37.846 [http-nio-8081-exec-28] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 18:47:37.846 [http-nio-8081-exec-28] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 19:00:33.393 [http-nio-8081-exec-29] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 19:00:33.394 [http-nio-8081-exec-29] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 19:15:42.997 [http-nio-8081-exec-35] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 19:15:42.997 [http-nio-8081-exec-35] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 19:17:57.947 [http-nio-8081-exec-31] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 19:17:57.947 [http-nio-8081-exec-31] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 19:18:01.171 [http-nio-8081-exec-36] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 19:18:01.171 [http-nio-8081-exec-36] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 19:18:21.012 [http-nio-8081-exec-37] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+2026-05-17 19:18:21.013 [http-nio-8081-exec-37] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (78).
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-17 19:19:29.957 [http-nio-8081-exec-34] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 19:21:07.792 [http-nio-8081-exec-36] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 19:25:08.464 [http-nio-8081-exec-37] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 19:35:34.798 [http-nio-8081-exec-28] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 19:41:28.871 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 19:41:29.379 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 19:43:07.638 [http-nio-8081-exec-2] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (1444A26).
+2026-05-17 19:43:07.643 [http-nio-8081-exec-2] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: A car with this registration number already exists.
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:45)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-17 19:43:09.696 [http-nio-8081-exec-3] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (1444A26).
+2026-05-17 19:43:09.696 [http-nio-8081-exec-3] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: A car with this registration number already exists.
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:45)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-17 19:43:58.095 [http-nio-8081-exec-6] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Violation of UNIQUE KEY constraint 'UQ__voiture__30962D1183E4E3ED'. Cannot insert duplicate key in object 'dbo.voiture'. The duplicate key value is (1444A26).
+2026-05-17 19:43:58.096 [http-nio-8081-exec-6] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: A car with this registration number already exists.
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:45)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-17 19:56:32.152 [http-nio-8081-exec-4] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error deleting voiture: The DELETE statement conflicted with the REFERENCE constraint "FK__reservati__voitu__4E88ABD4". The conflict occurred in database "db_bouzicars", table "dbo.reservation", column 'voiture_id'.
+2026-05-17 19:56:32.527 [http-nio-8081-exec-7] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error deleting voiture: The DELETE statement conflicted with the REFERENCE constraint "FK__reservati__voitu__4E88ABD4". The conflict occurred in database "db_bouzicars", table "dbo.reservation", column 'voiture_id'.
+2026-05-17 19:56:39.656 [http-nio-8081-exec-10] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error deleting voiture: The DELETE statement conflicted with the REFERENCE constraint "FK__reservati__voitu__4E88ABD4". The conflict occurred in database "db_bouzicars", table "dbo.reservation", column 'voiture_id'.
+2026-05-17 19:56:40.901 [http-nio-8081-exec-1] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error deleting voiture: The DELETE statement conflicted with the REFERENCE constraint "FK__reservati__voitu__4E88ABD4". The conflict occurred in database "db_bouzicars", table "dbo.reservation", column 'voiture_id'.
+2026-05-17 19:56:53.898 [http-nio-8081-exec-3] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error deleting voiture: The DELETE statement conflicted with the REFERENCE constraint "FK__reservati__voitu__4E88ABD4". The conflict occurred in database "db_bouzicars", table "dbo.reservation", column 'voiture_id'.
+2026-05-17 19:57:05.749 [http-nio-8081-exec-6] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error deleting voiture: The DELETE statement conflicted with the REFERENCE constraint "FK__reservati__voitu__4E88ABD4". The conflict occurred in database "db_bouzicars", table "dbo.reservation", column 'voiture_id'.
+2026-05-17 20:04:32.897 [Catalina-utility-1] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 20:04:33.120 [Catalina-utility-1] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 20:33:13.796 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 20:33:14.221 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 21:02:58.920 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/social-media
+2026-05-17 21:03:05.326 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/contacts
+2026-05-17 21:03:08.293 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/social-media
+2026-05-17 21:06:28.936 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/social-media
+2026-05-17 21:06:32.847 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:06:34.546 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:06:43.369 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:07:30.856 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/social-media
+2026-05-17 21:07:43.972 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/social-media
+2026-05-17 21:10:59.493 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/social-media
+2026-05-17 21:14:00.434 [Catalina-utility-2] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 21:14:00.645 [Catalina-utility-2] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 21:16:44.501 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:16:56.849 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:17:39.612 [http-nio-8081-exec-15] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:17:44.505 [http-nio-8081-exec-16] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:17:47.467 [http-nio-8081-exec-17] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:18:06.897 [http-nio-8081-exec-11] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/social-media
+2026-05-17 21:19:03.603 [http-nio-8081-exec-17] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/contacts
+2026-05-17 21:19:06.761 [http-nio-8081-exec-20] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/admin/contacts
+2026-05-17 21:46:10.087 [pool-5-thread-1] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 21:48:19.692 [pool-5-thread-2] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 21:54:54.812 [Catalina-utility-2] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 21:54:55.011 [Catalina-utility-2] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 22:15:21.545 [http-nio-8081-exec-28] WARN  c.b.controller.ReservationController - Validation error creating reservation
+java.lang.IllegalArgumentException: Start date cannot be in the past.
+	at com.bouzicars.service.ReservationService.createReservation(ReservationService.java:27)
+	at com.bouzicars.controller.ReservationController.doPost(ReservationController.java:94)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-17 22:16:18.795 [pool-8-thread-1] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 22:16:44.076 [pool-8-thread-2] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 22:27:46.263 [pool-8-thread-3] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 22:28:44.668 [pool-8-thread-4] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 22:40:20.757 [Catalina-utility-2] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 22:40:21.007 [Catalina-utility-2] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 22:52:54.380 [Catalina-utility-1] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 22:52:54.625 [Catalina-utility-1] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 22:59:42.882 [pool-14-thread-1] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com

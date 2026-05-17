@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { setEditData } from "../../../redux/adminSlices/actions";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import ModeEditOutlineIcon from "@mui/icons-material/ModeEditOutline";
+import DescriptionIcon from "@mui/icons-material/Description";
 import { Button } from "@mui/material";
 import { Header } from "../components";
 import toast, { Toaster } from "react-hot-toast";
@@ -41,12 +42,23 @@ function AllVehicles() {
           const resData = await res.json();
           // Map backend Voiture.java schema to frontend expected schema
           const mappedData = (resData.data || []).map(v => ({
-             _id: v.id,
+             _id: String(v.id),
              id: v.id,
              image: v.imagePath ? [`${BASE_URL}/api/uploads/${v.imagePath}`] : ["/fallback-image.jpg"],
              registeration_number: v.matricule,
              company: v.brand,
              name: v.nom,
+             model: v.nom,
+             price: v.prixActuel,
+             seats: v.capacite,
+             transmition: v.gearbox,
+             fuel_type: v.fuelType,
+             car_description: v.description,
+             airbag: v.airbag,
+             bluetooth: v.bluetooth,
+             climatisation: v.climatisation,
+             insuranceImagePath: v.insuranceImagePath ? [`${BASE_URL}/api/uploads/${v.insuranceImagePath}`] : [],
+             rcBookImagePath: v.rcBookImagePath ? [`${BASE_URL}/api/uploads/${v.rcBookImagePath}`] : [],
              isDeleted: "false",
              isAdminApproved: true
           }));
@@ -118,6 +130,30 @@ function AllVehicles() {
     { field: "company", headerName: "Company", width: 150 },
     { field: "name", headerName: "Name", width: 150 },
     {
+      field: "insuranceImage",
+      headerName: "Insurance",
+      width: 100,
+      renderCell: (params) => (
+        params.value ? (
+          <Button onClick={() => handleOpenDoc(params.value)}>
+            <DescriptionIcon style={{ color: "#2563eb" }} />
+          </Button>
+        ) : <span className="text-gray-400 text-xs">No doc</span>
+      ),
+    },
+    {
+      field: "rcBookImage",
+      headerName: "RC Book",
+      width: 100,
+      renderCell: (params) => (
+        params.value ? (
+          <Button onClick={() => handleOpenDoc(params.value)}>
+            <DescriptionIcon style={{ color: "#2563eb" }} />
+          </Button>
+        ) : <span className="text-gray-400 text-xs">No doc</span>
+      ),
+    },
+    {
       field: "edit",
       headerName: "Edit",
       width: 100,
@@ -139,9 +175,24 @@ function AllVehicles() {
     },
   ];
 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [docModalOpen, setDocModalOpen] = useState(false);
+  const [selectedDoc, setSelectedDoc] = useState(null);
+
+  const handleOpenDoc = (imgSrc) => {
+    setSelectedDoc(imgSrc);
+    setDocModalOpen(true);
+  };
+
   const rows = allVehicles
     .filter(
       (vehicle) => vehicle.isDeleted === "false" && vehicle.isAdminApproved
+    )
+    .filter(
+      (vehicle) => 
+        vehicle.name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        vehicle.model?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        vehicle.company?.toLowerCase().includes(searchTerm.toLowerCase())
     )
     .map((vehicle) => ({
       id: vehicle._id,
@@ -149,6 +200,8 @@ function AllVehicles() {
       registeration_number: vehicle.registeration_number,
       company: vehicle.company,
       name: vehicle.name,
+      insuranceImage: vehicle.insuranceImagePath && vehicle.insuranceImagePath.length > 0 ? vehicle.insuranceImagePath[0] : null,
+      rcBookImage: vehicle.rcBookImagePath && vehicle.rcBookImagePath.length > 0 ? vehicle.rcBookImagePath[0] : null,
     }));
 
   //edit success
@@ -180,8 +233,19 @@ function AllVehicles() {
         {adminCrudError ? <Toaster/> : ""}     
         
         
-      <div className="max-w-[1000px]  d-flex   justify-end text-start items-end p-10">
+      <div className="max-w-[1000px]  d-flex flex-col text-start p-10">
         <Header title="AllVehicles" />
+        
+        <div className="mb-4">
+          <input
+            type="text"
+            placeholder="Search by car name, model, or brand..."
+            className="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-all"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+
         <Box sx={{ height: "100%", width: "100%" }}>
           <DataGrid
             rows={rows}
@@ -207,6 +271,27 @@ function AllVehicles() {
           />
         </Box>
       </div>
+
+      {/* Document Modal */}
+      {docModalOpen && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-white p-4 rounded-xl shadow-2xl max-w-4xl max-h-[90vh] overflow-auto relative">
+            <button
+              onClick={() => setDocModalOpen(false)}
+              className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold hover:bg-red-600 transition-colors z-10"
+            >
+              ×
+            </button>
+            <h3 className="text-lg font-bold mb-4">Document Preview</h3>
+            {selectedDoc ? (
+              <img src={selectedDoc} alt="Document" className="w-full h-auto rounded-lg" />
+            ) : (
+              <p>No document available</p>
+            )}
+          </div>
+        </div>
+      )}
+
     </>
   );
 }

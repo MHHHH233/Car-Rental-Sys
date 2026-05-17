@@ -25,9 +25,11 @@ const Header = ({category,title}) => {
         {title}
       </p>
       </div>
-      <button className='bg-blue-600 rounded-lg '>
-        <div className='text-white px-5 py-2 font-bold ' onClick={handleAddVehicle}>Add+</div>
-      </button>
+      {title === "AllVehicles" && (
+        <button className='bg-blue-600 rounded-lg '>
+          <div className='text-white px-5 py-2 font-bold cursor-pointer' onClick={handleAddVehicle}>Add+</div>
+        </button>
+      )}
       
         
     </div>

@@ -1,9 +1,9 @@
-
+import AllUsers from './AllUsers';
 
 const Customers = () => {
   return (
-    <div>Customers</div>
+    <AllUsers />
   )
 }
 
-export default Customers
+export default Customers;

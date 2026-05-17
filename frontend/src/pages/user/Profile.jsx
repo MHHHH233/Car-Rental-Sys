@@ -71,6 +71,7 @@ function Profile() {
             <div className="main_section mx-8 lg:min-w-[900px] ">
               <Routes>
                 <Route path="/" element={<UserProfileContent />} />
+                <Route path="/profile" element={<UserProfileContent />} />
                 <Route path="/profiles" element={<UserProfileContent />} />
                 <Route path="/orders" element={<Orders />} />
                 <Route path="/favorites" element={<Favorites />} />

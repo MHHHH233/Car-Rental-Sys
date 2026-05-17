@@ -4,6 +4,7 @@ const initialState = {
   price: 0,
   data: null,
   filterdData: [],
+  isFilterActive: false,
   variantMode: false,
   //this variant mode desiced are we in filtering Searched Data form home page ro are we filtering from allVehicles data from Navbar to filter component
 };
@@ -34,6 +35,9 @@ const sortfilterSlice = createSlice({
     setFilteredData: (state, action) => {
       state.filterdData = action.payload;
     },
+    setIsFilterActive: (state, action) => {
+      state.isFilterActive = action.payload;
+    },
     setVariantModeOrNot: (state, action) => {
       state.variantMode = action.payload;
     },
@@ -47,6 +51,7 @@ export const {
   setYearDecending,
   setData,
   setFilteredData,
+  setIsFilterActive,
   setVariantModeOrNot,
 } = sortfilterSlice.actions;
 export default sortfilterSlice.reducer;

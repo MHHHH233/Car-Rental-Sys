@@ -13,11 +13,16 @@ public class Voiture {
     private BigDecimal prixActuel;
     private BigDecimal prixReduit;
     private String gearbox;
+    private String fuelType;
     private boolean airbag;
     private boolean bluetooth;
     private boolean climatisation;
     private boolean disponible;
     private String imagePath;
+    private String insideImagePath;
+    private String insuranceImagePath;
+    private String rcBookImagePath;
+    private String description;
     private BigDecimal latitude;
     private BigDecimal longitude;
     private LocalDateTime createdAt;
@@ -51,6 +56,9 @@ public class Voiture {
     public String getGearbox() { return gearbox; }
     public void setGearbox(String gearbox) { this.gearbox = gearbox; }
 
+    public String getFuelType() { return fuelType; }
+    public void setFuelType(String fuelType) { this.fuelType = fuelType; }
+
     public boolean isAirbag() { return airbag; }
     public void setAirbag(boolean airbag) { this.airbag = airbag; }
 
@@ -65,6 +73,18 @@ public class Voiture {
 
     public String getImagePath() { return imagePath; }
     public void setImagePath(String imagePath) { this.imagePath = imagePath; }
+
+    public String getInsideImagePath() { return insideImagePath; }
+    public void setInsideImagePath(String insideImagePath) { this.insideImagePath = insideImagePath; }
+
+    public String getInsuranceImagePath() { return insuranceImagePath; }
+    public void setInsuranceImagePath(String insuranceImagePath) { this.insuranceImagePath = insuranceImagePath; }
+
+    public String getRcBookImagePath() { return rcBookImagePath; }
+    public void setRcBookImagePath(String rcBookImagePath) { this.rcBookImagePath = rcBookImagePath; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
     public BigDecimal getLatitude() { return latitude; }
     public void setLatitude(BigDecimal latitude) { this.latitude = latitude; }

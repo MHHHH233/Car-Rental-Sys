@@ -34,29 +34,32 @@ export const onVehicleDetail = async (id, dispatch, navigate) => {
    
     const v = data.data;
     // Map backend Voiture schema to frontend schema
+    const imageArray = v.imagePath ? [`${BASE_URL}/api/uploads/${v.imagePath}`] : ["https://via.placeholder.com/400x300?text=No+Image"];
+    if (v.insideImagePath) imageArray.push(`${BASE_URL}/api/uploads/${v.insideImagePath}`);
     const mappedDetail = {
       _id: v.id,
       id: v.id,
-      image: v.imagePath ? [`${BASE_URL}/api/uploads/${v.imagePath}`] : ["https://via.placeholder.com/400x300?text=No+Image"],
+      image: imageArray,
       name: v.nom,
       model: v.nom,
       company: v.brand,
-      year_made: "2023",
       transmition: v.gearbox || "Manual",
-      car_type: "Sedan",
       seats: v.capacite || 4,
-      fuel_type: "Petrol",
+      fuel_type: v.fuelType || "Petrol",
       registeration_number: v.matricule,
       price: v.prixActuel || 0,
-      ratting: 4.5,
       car_title: `${v.brand} ${v.nom}`,
-      car_description: "A comfortable and reliable vehicle perfect for your next trip.",
+      car_description: v.description || "",
+      disponible: v.disponible,
       isDeleted: "false",
-      isAdminApproved: true
+      isAdminApproved: true,
+      airbag: v.airbag || false,
+      bluetooth: v.bluetooth || false,
+      climatisation: v.climatisation || false
     };
     
     dispatch(setVehicleDetail(mappedDetail));
-    if (navigate) navigate("/vehicleDetails");
+    if (navigate) navigate("/vehicleDetails/" + id);
     
   } catch (error) {
     console.log(error);
@@ -65,7 +68,7 @@ export const onVehicleDetail = async (id, dispatch, navigate) => {
 
 const Vehicles = () => {
   const { userAllVehicles } = useSelector((state) => state.userListVehicles);
-  const { data, filterdData } = useSelector((state) => state.sortfilterSlice);
+  const { data, filterdData, isFilterActive } = useSelector((state) => state.sortfilterSlice);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [isLoading , setIsLoading] = useState(true)
@@ -91,24 +94,30 @@ const Vehicles = () => {
         if (res.ok) {
           const data = await res.json();
           // Map backend Voiture schema to frontend schema
-          const mappedVehicles = (data.data || []).map(v => ({
-            _id: v.id,
-            id: v.id,
-            image: v.imagePath ? [`${BASE_URL}/api/uploads/${v.imagePath}`] : ["https://via.placeholder.com/400x300?text=No+Image"],
-            name: v.nom,
-            model: v.nom,
-            company: v.brand,
-            year_made: "2023",
-            transmition: v.gearbox || "Manual",
-            car_type: "Sedan",
-            seats: v.capacite || 4,
-            fuel_type: "Petrol",
-            registeration_number: v.matricule,
-            price: v.prixActuel || 0,
-            ratting: 4.5,
-            isDeleted: "false",
-            isAdminApproved: true
-          }));
+          const mappedVehicles = (data.data || []).map(v => {
+            const imageArray = v.imagePath ? [`${BASE_URL}/api/uploads/${v.imagePath}`] : ["https://via.placeholder.com/400x300?text=No+Image"];
+            if (v.insideImagePath) imageArray.push(`${BASE_URL}/api/uploads/${v.insideImagePath}`);
+            return {
+              _id: v.id,
+              id: v.id,
+              image: imageArray,
+              name: v.nom,
+              model: v.nom,
+              company: v.brand,
+              transmition: v.gearbox || "Manual",
+              seats: v.capacite || 4,
+              fuel_type: v.fuelType || "Petrol",
+              registeration_number: v.matricule,
+              price: v.prixActuel || 0,
+              car_description: v.description || "",
+              disponible: v.disponible,
+              isDeleted: "false",
+              isAdminApproved: true,
+              airbag: v.airbag || false,
+              bluetooth: v.bluetooth || false,
+              climatisation: v.climatisation || false
+            };
+          });
           dispatch(showVehicles(mappedVehicles));
           setIsLoading(false)
         }
@@ -137,191 +146,84 @@ const Vehicles = () => {
           {isLoading ? <SkeletonLoader/> : 
 
         <div className=" flex  sm:flex-row  w-full  lg:grid lg:max-w-[1000px]  lg:grid-cols-3 justify-center items-center gap-5 flex-wrap mt-5">
-          {
-           (filterdData && filterdData.length > 0
-            ? filterdData.map(
-                (cur, idx) =>
-                  cur.isDeleted === "false" &&
-                  cur.isAdminApproved && (
-                    <div
-                      className="bg-white box-shadow rounded-lg  drop-shadow "
-                      key={idx}
-                    >
-                      <div className="mx-auto max-w-[320px] px-4 py-2 sm:px-6 sm:py-0 lg:max-w-7xl lg:px-8">
-                        <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden object-contain rounded-md bg-white lg:aspect-none group-hover:opacity-75 lg:h-80 mb-3">
-                          <img
-                            src={`${cur.image[0]}`}
-                            alt={`cur.name`}
-                            className=" w-full object-contain object-center lg:h-full lg:w-full"
-                          />
-                        </div>
-                        <div className="flex justify-between items-start">
-                          <h2 className="text-[14px] capitalize font-semibold tracking-tight text-gray-900">
-                            <span></span>
-                            {cur.name}
-                          </h2>
+          {isFilterActive && filterdData.length === 0 ? (
+            <div className="col-span-3 flex flex-col items-center justify-center py-20 text-center bg-white rounded-xl shadow-sm w-full mt-10">
+              <FaCarSide size={48} className="text-gray-300 mb-4 mx-auto" />
+              <h3 className="text-xl font-semibold text-gray-800">No vehicles found</h3>
+              <p className="text-gray-500 mt-2">Try adjusting your filters to see more results.</p>
+            </div>
+          ) : (
+            (isFilterActive ? filterdData : (userAllVehicles || [])).map(
+              (cur, idx) =>
+                cur.isDeleted === "false" &&
+                cur.isAdminApproved && (
+                  <div
+                    className="bg-white box-shadow rounded-lg drop-shadow"
+                    key={idx}
+                  >
+                    <div className="mx-auto max-w-[320px] px-4 py-2 sm:px-6 sm:py-0 lg:max-w-7xl lg:px-8">
+                      <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden object-contain rounded-md bg-white lg:aspect-none group-hover:opacity-75 lg:h-80 mb-3">
+                        <img
+                          src={cur.image[0]}
+                          alt={cur.name}
+                          className="w-full object-contain object-center lg:h-full lg:w-full"
+                        />
+                      </div>
+                      <div className="flex justify-between items-start">
+                        <h2 className="text-[14px] capitalize font-semibold tracking-tight text-gray-900">
+                          {cur.name}
+                        </h2>
 
-                          <div className="text-[14px]  flex flex-col items-end">
-                            <p className="font-semibold">{cur.price}</p>
-                            <div className="text-[6px] relative bottom-[3px]">
-                              Per Day
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="my-2 font-mono">
-                          <div className="flex justify-between items-center mb-5 mt-5">
-                            <h3 className="text-[12px] flex justify-between items-center gap-1 ">
-                              <span>
-                                <FaCarSide />
-                              </span>
-                              {cur.company}
-                            </h3>
-                            <p className=" text-end text-[12px] flex justify-between items-center gap-1">
-                              <span>
-                                <MdAirlineSeatReclineNormal />
-                              </span>
-                              {cur.seats}
-                            </p>
-                          </div>
-                          <div className="flex justify-between items-center text-[12px] mb-5 ">
-                            <p className="flex items-center justify-center gap-1">
-                              <FaCarSide />
-                              {cur.car_type}
-                            </p>
-                            <p className="flex justify-between items-center gap-1">
-                              <span>
-                                <BsFillFuelPumpFill />
-                              </span>
-                              {cur.fuel_type}
-                            </p>
-                          </div>
-
-                          <hr />
-
-                          <div className="flex justify-center items-center gap-x-5  my-3">
-                            <Link to={"/vehicleDetails"}>
-                              <button
-                                className="bg-green-500 px-4 py-2 w-[100px] rounded-sm"
-                                onClick={() =>
-                                  onVehicleDetail(cur._id, dispatch, navigate)
-                                }
-                              >
-                                <div className="text-[12px] ">Book Ride</div>
-                              </button>
-                            </Link>
-
-                            <Link to={"/vehicleDetails"}>
-                              <button
-                                className="bg-black px-4 py-2 w-[100px] rounded-sm"
-                                onClick={() =>
-                                  onVehicleDetail(cur._id, dispatch, navigate)
-                                }
-                              >
-                                <div className="text-[12px] text-white">
-                                  Details
-                                </div>
-                              </button>
-                            </Link>
+                        <div className="text-[14px] flex flex-col items-end">
+                          <p className="font-semibold">MAD {cur.price}</p>
+                          <div className="text-[6px] relative bottom-[3px]">
+                            Per Day
                           </div>
                         </div>
                       </div>
-                    </div>
-                  )
-              )
-            : userAllVehicles &&
-              userAllVehicles.map(
-                (cur, idx) =>
-                  cur.isDeleted === "false" &&
-                  cur.isAdminApproved && (
-                    <div
-                      className="bg-white box-shadow rounded-lg  drop-shadow "
-                      key={idx}
-                    >
-                      <div className="mx-auto max-w-[320px] px-4 py-2 sm:px-6 sm:py-0 lg:max-w-7xl lg:px-8">
-                        <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden object-contain rounded-md bg-white lg:aspect-none group-hover:opacity-75 lg:h-80 mb-3">
-                          <img
-                            src={`${cur.image[0]}`}
-                            alt={`cur.name`}
-                            className=" w-full object-contain object-center lg:h-full lg:w-full"
-                          />
-                        </div>
-                        <div className="flex justify-between items-start">
-                          <h2 className="text-[14px] capitalize font-semibold tracking-tight text-gray-900">
-                            <span></span>
-                            {cur.name}
-                          </h2>
 
-                          <div className="text-[14px]  flex flex-col items-end">
-                            <p className="font-semibold">{cur.price}</p>
-                            <div className="text-[6px] relative bottom-[3px]">
-                              Per Day
-                            </div>
-                          </div>
+                      <div className="my-2 font-mono">
+                        <div className="flex justify-between items-center mb-5 mt-5">
+                          <h3 className="text-[12px] flex justify-between items-center gap-1">
+                            <FaCarSide /> {cur.company}
+                          </h3>
+                          <p className="text-end text-[12px] flex justify-between items-center gap-1">
+                            <MdAirlineSeatReclineNormal /> {cur.seats} Seats
+                          </p>
+                        </div>
+                        <div className="flex justify-between items-center text-[12px] mb-5">
+                          <p className="flex items-center justify-center gap-1">
+                            <FaCarSide /> {cur.transmition || "Manual"}
+                          </p>
+                          <p className="flex justify-between items-center gap-1">
+                            <BsFillFuelPumpFill /> {cur.fuel_type || "Petrol"}
+                          </p>
                         </div>
 
-                        <div className="my-2 font-mono">
-                          <div className="flex justify-between items-center mb-5 mt-5">
-                            <h3 className="text-[12px] flex justify-between items-center gap-1 ">
-                              <span>
-                                <FaCarSide />
-                              </span>
-                              {cur.company}
-                            </h3>
-                            <p className=" text-end text-[12px] flex justify-between items-center gap-1">
-                              <span>
-                                <MdAirlineSeatReclineNormal />
-                              </span>
-                              {cur.seats}
-                            </p>
-                          </div>
-                          <div className="flex justify-between items-center text-[12px] mb-5 ">
-                            <p className="flex items-center justify-center gap-1">
-                              <FaCarSide />
-                              {cur.car_type}
-                            </p>
-                            <p className="flex justify-between items-center gap-1">
-                              <span>
-                                <BsFillFuelPumpFill />
-                              </span>
-                              {cur.fuel_type}
-                            </p>
-                          </div>
+                        <hr />
 
-                          <hr />
+                        <div className="flex justify-center items-center gap-x-5 my-3">
+                          <button
+                            className="bg-green-500 px-4 py-2 w-[100px] rounded-sm text-white font-semibold text-[12px] uppercase"
+                            onClick={() => onVehicleDetail(cur._id, dispatch, navigate)}
+                          >
+                            Book Ride
+                          </button>
 
-                          <div className="flex justify-center items-center gap-x-5  my-3">
-                            <Link to={"/vehicleDetails"}>
-                              <button
-                                className="bg-green-500 px-4 py-2 w-[100px] rounded-sm"
-                                onClick={() =>
-                                  onVehicleDetail(cur._id, dispatch)
-                                }
-                              >
-                                <div className="text-[12px] ">Book Ride</div>
-                              </button>
-                            </Link>
-
-                            <Link to={"/vehicleDetails"}>
-                              <button
-                                className="bg-black px-4 py-2 w-[100px] rounded-sm"
-                                onClick={() =>
-                                  onVehicleDetail(cur._id, dispatch)
-                                }
-                              >
-                                <div className="text-[12px] text-white">
-                                  Details
-                                </div>
-                              </button>
-                            </Link>
-                          </div>
+                          <button
+                            className="bg-black px-4 py-2 w-[100px] rounded-sm text-white font-semibold text-[12px] uppercase"
+                            onClick={() => onVehicleDetail(cur._id, dispatch, navigate)}
+                          >
+                            Details
+                          </button>
                         </div>
                       </div>
                     </div>
-                  )
-              ))
-            }
-              </div>
+                  </div>
+                )
+            )
+          )}
+        </div>
               }
               
       </div>
@@ -332,3 +234,5 @@ const Vehicles = () => {
 };
 
 export default Vehicles;
+
+

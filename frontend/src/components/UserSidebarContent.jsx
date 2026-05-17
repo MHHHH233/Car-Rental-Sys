@@ -7,7 +7,7 @@ export const links = [
     title: "Profile",
     links: [
       {
-        name: "profiles",
+        name: "profile",
         icon: <IoHomeOutline />,
       },
       {

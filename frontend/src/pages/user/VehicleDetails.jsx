@@ -8,16 +8,15 @@ import { FaCarSide } from "react-icons/fa";
 import { MdAirlineSeatReclineExtra } from "react-icons/md";
 import { BsFillFuelPumpFill } from "react-icons/bs";
 
-import { FaCarAlt } from "react-icons/fa";
-import { FaBuilding } from "react-icons/fa";
+import { FaCarAlt, FaBuilding, FaBluetoothB, FaSnowflake, FaShieldAlt } from "react-icons/fa";
 import styles from "../..";
 import { IoArrowBackCircleSharp } from "react-icons/io5";
 import { TooltipComponent } from "@syncfusion/ej2-react-popups";
 
-import { Link, useNavigate } from "react-router-dom";
-import { FaIndianRupeeSign } from "react-icons/fa6";
+import { Link, useNavigate, useParams } from "react-router-dom";
+
 import { useEffect, useState } from "react";
-import { showVehicles } from "../../redux/user/listAllVehicleSlice";
+import { showVehicles, setVehicleDetail } from "../../redux/user/listAllVehicleSlice";
 import { setSelectedData } from "../../redux/user/BookingDataSlice";
 import ReactDatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -30,9 +29,11 @@ const VehicleDetails = () => {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { id } = useParams();
   let refreshToken = localStorage.getItem("refreshToken");
   let accessToken = localStorage.getItem('accessToken');
 
+  const [carouselIndex, setCarouselIndex] = useState(0);
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date(new Date().setDate(new Date().getDate() + 1)));
   const [bookedDates, setBookedDates] = useState([]);
@@ -48,22 +49,47 @@ const VehicleDetails = () => {
   };
   
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchVehicleDetails = async () => {
+      if (!id) return;
       try {
-        const res = await fetch("/api/user/listAllVehicles", {
-          headers: { "Authorization": `Bearer ${refreshToken},${accessToken}` },
-        });
+        const BASE_URL = import.meta.env.VITE_PRODUCTION_BACKEND_URL || "";
+        const res = await fetch(`${BASE_URL}/api/cars/${id}`);
         if (!res.ok) {
-          console.log("not success");
+          navigate("/vehicles");
           return;
         }
         const data = await res.json();
-        dispatch(showVehicles(data));
+        const v = data.data;
+        const imageArray = v.imagePath ? [`${BASE_URL}/api/uploads/${v.imagePath}`] : ["https://via.placeholder.com/400x300?text=No+Image"];
+        if (v.insideImagePath) imageArray.push(`${BASE_URL}/api/uploads/${v.insideImagePath}`);
+        const mappedDetail = {
+          _id: v.id,
+          id: v.id,
+          image: imageArray,
+          name: v.nom,
+          model: v.nom,
+          company: v.brand,
+          transmition: v.gearbox || "Manual",
+          seats: v.capacite || 4,
+          fuel_type: v.fuelType || "Petrol",
+          registeration_number: v.matricule,
+          price: v.prixActuel || 0,
+          car_title: `${v.brand} ${v.nom}`,
+          car_description: v.description || "",
+          disponible: v.disponible,
+          airbag: v.airbag,
+          bluetooth: v.bluetooth,
+          climatisation: v.climatisation,
+        };
+        dispatch(setVehicleDetail(mappedDetail));
       } catch (error) {
-        console.log(error);
+        console.error("Failed to fetch vehicle", error);
       }
     };
-    fetchData();
+
+    if (!singleVehicleDetail || String(singleVehicleDetail._id) !== String(id)) {
+      fetchVehicleDetails();
+    }
 
     // Fetch booked dates for this vehicle
     const fetchBookedDates = async () => {
@@ -152,6 +178,8 @@ const VehicleDetails = () => {
     }
   };
 
+  if (!singleVehicleDetail) return <div className="h-screen flex justify-center items-center text-gray-500 font-semibold">Loading...</div>;
+
   return (
     <div>
       <style>{`
@@ -171,50 +199,116 @@ const VehicleDetails = () => {
         .react-datepicker-popper {
           z-index: 9999 !important;
         }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: scale(1.03); }
+          to   { opacity: 1; transform: scale(1); }
+        }
       `}</style>
       <section className="py-12 sm:py-8 lg:py-0 bg-white">
         <div className="container mx-auto px-4">
           <div className="lg:col-gap-12 xl:col-gap-16  grid grid-cols-1 gap-12  lg:grid-cols-5 lg:gap-16">
             <div className="lg:col-span-3 lg:row-end-1">
-              <div className="lg:flex lg:items-start mt-[100px]">
-                <div className="lg:order-2 lg:ml-5">
-                  <div className="max-w-xl overflow-hidden rounded-lg relative">
-                    <img
-                      className="h-full w-full max-w-full object-cover"
-                      src={singleVehicleDetail && singleVehicleDetail.image[0]}
-                      alt={singleVehicleDetail.model}
-                    />
-                  </div>
-                </div>
-                <div className="absolute top-2 left-5 md:left-10">
+              <div className="mt-[100px]">
+                {/* Back button */}
+                <div className="mb-4">
                   <TooltipComponent content={"back"} position="BottomCenter">
                     <Link to={"/vehicles"}>
                       <IoArrowBackCircleSharp
-                        style={{ fontSize: "40", hover: "fill-red-700" }}
+                        style={{ fontSize: "40" }}
                         className="hover:fill-slate-500"
                       />
                     </Link>
                   </TooltipComponent>
                 </div>
-                <div className="mt-2 w-full lg:order-1 lg:w-32 lg:flex-shrink-0">
-                  <div className="flex flex-row items-start lg:flex-col">
-                    {singleVehicleDetail &&
-                      singleVehicleDetail.succes != false &&
-                      singleVehicleDetail.image.map((cur, idx) => (
+
+                {/* Carousel */}
+                {singleVehicleDetail && singleVehicleDetail.image && (
+                  <div className="relative select-none">
+                    {/* Main image */}
+                    <div className="relative rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-gray-50" style={{ height: '360px' }}>
+                      <img
+                        key={carouselIndex}
+                        className="w-full h-full object-cover transition-all duration-500"
+                        src={singleVehicleDetail.image[carouselIndex]}
+                        alt={carouselIndex === 0 ? 'Exterior' : 'Interior'}
+                        style={{ animation: 'fadeIn .35s ease' }}
+                      />
+                      {/* Label badge */}
+                      <div className={`absolute top-3 left-3 px-3 py-1 rounded-full text-white text-xs font-bold shadow ${
+                        carouselIndex === 0 ? 'bg-gray-900/70' : 'bg-blue-600/80'
+                      }`}>
+                        {carouselIndex === 0 ? '🚗 Exterior' : '🪑 Interior'}
+                      </div>
+                      {/* Counter */}
+                      <div className="absolute top-3 right-3 bg-black/50 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                        {carouselIndex + 1} / {singleVehicleDetail.image.length}
+                      </div>
+                      {/* Prev arrow */}
+                      {singleVehicleDetail.image.length > 1 && (
                         <button
-                          type="button"
-                          className="flex-0 aspect-square mb-3 h-20 overflow-hidden rounded-lg border-2 border-gray-900 text-center"
-                          key={idx}
+                          onClick={() => setCarouselIndex(i => (i - 1 + singleVehicleDetail.image.length) % singleVehicleDetail.image.length)}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white shadow-md flex items-center justify-center text-gray-800 hover:text-blue-600 transition-all"
                         >
-                          <img
-                            className="h-full w-full object-cover"
-                            src={cur}
-                            alt=""
-                          />
+                          <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                          </svg>
                         </button>
-                      ))}
+                      )}
+                      {/* Next arrow */}
+                      {singleVehicleDetail.image.length > 1 && (
+                        <button
+                          onClick={() => setCarouselIndex(i => (i + 1) % singleVehicleDetail.image.length)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white shadow-md flex items-center justify-center text-gray-800 hover:text-blue-600 transition-all"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Dot indicators */}
+                    {singleVehicleDetail.image.length > 1 && (
+                      <div className="flex justify-center gap-2 mt-3">
+                        {singleVehicleDetail.image.map((_, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => setCarouselIndex(idx)}
+                            className={`rounded-full transition-all duration-300 ${
+                              carouselIndex === idx
+                                ? 'w-6 h-3 bg-blue-600'
+                                : 'w-3 h-3 bg-gray-300 hover:bg-gray-400'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Thumbnail strip */}
+                    {singleVehicleDetail.image.length > 1 && (
+                      <div className="flex gap-3 mt-3">
+                        {singleVehicleDetail.image.map((src, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => setCarouselIndex(idx)}
+                            className={`relative flex-1 h-20 rounded-xl overflow-hidden border-2 transition-all duration-200 ${
+                              carouselIndex === idx
+                                ? 'border-blue-500 ring-2 ring-blue-300 shadow'
+                                : 'border-gray-200 hover:border-gray-400 opacity-70 hover:opacity-100'
+                            }`}
+                          >
+                            <img src={src} alt={idx === 0 ? 'Exterior' : 'Interior'} className="w-full h-full object-cover" />
+                            <span className={`absolute bottom-0 left-0 right-0 text-center text-white text-[10px] font-semibold py-0.5 ${
+                              idx === 0 ? 'bg-gray-900/60' : 'bg-blue-700/70'
+                            }`}>
+                              {idx === 0 ? '🚗 Exterior' : '🪑 Interior'}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                </div>
+                )}
               </div>
             </div>
 
@@ -244,25 +338,9 @@ const VehicleDetails = () => {
                   className={`${styles.iconFlex} capitalize border border-slate-200 p-2 rounded-md`}
                 >
                   <span>
-                    <CiCalendarDate />
-                  </span>
-                  Year model : {singleVehicleDetail.year_made}
-                </div>
-                <div
-                  className={`${styles.iconFlex} capitalize border border-slate-200 p-2 rounded-md`}
-                >
-                  <span>
                     <GiGearStickPattern />
                   </span>
                   Transmission : {singleVehicleDetail.transmition}
-                </div>
-                <div
-                  className={`${styles.iconFlex} capitalize border border-slate-200 p-2 rounded-md`}
-                >
-                  <span>
-                    <FaCarSide />
-                  </span>
-                  Car Type : {singleVehicleDetail.car_type}
                 </div>
                 <div
                   className={`${styles.iconFlex} capitalize border border-slate-200 p-2 rounded-md`}
@@ -286,14 +364,24 @@ const VehicleDetails = () => {
                   Registeration Number :{" "}
                   {singleVehicleDetail.registeration_number}
                 </div>
-                <div
-                  className={`${styles.iconFlex} capitalize border border-slate-200 p-2 rounded-md`}
-                >
-                  Rating: {singleVehicleDetail.ratting}5{" "}
-                  <span style={{ color: "gold" }}>
-                    <FaStar />
-                  </span>
-                </div>
+                {singleVehicleDetail.airbag && (
+                  <div className="flex items-center gap-2 bg-slate-100 text-slate-800 px-3 py-2 rounded-lg font-semibold shadow-sm border border-slate-200 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-md cursor-default">
+                    <FaShieldAlt className="text-xl text-indigo-600" />
+                    <span>Airbag</span>
+                  </div>
+                )}
+                {singleVehicleDetail.bluetooth && (
+                  <div className="flex items-center gap-2 bg-slate-100 text-slate-800 px-3 py-2 rounded-lg font-semibold shadow-sm border border-slate-200 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-md cursor-default">
+                    <FaBluetoothB className="text-xl text-blue-600" />
+                    <span>Bluetooth</span>
+                  </div>
+                )}
+                {singleVehicleDetail.climatisation && (
+                  <div className="flex items-center gap-2 bg-slate-100 text-slate-800 px-3 py-2 rounded-lg font-semibold shadow-sm border border-slate-200 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-md cursor-default">
+                    <FaSnowflake className="text-xl text-cyan-500" />
+                    <span>Climatisation</span>
+                  </div>
+                )}
               </div>
 
               <div className="mt-3 flex select-none flex-wrap items-center gap-1"></div>
@@ -349,14 +437,15 @@ const VehicleDetails = () => {
                   </div>
                   <div className="flex justify-between items-center text-gray-600">
                     <span>Price per day:</span>
-                    <span className="font-semibold text-gray-900 flex items-center"><FaIndianRupeeSign className="text-sm"/> {singleVehicleDetail.price}</span>
+                    <span className="font-semibold text-gray-900 flex items-center"><span className="text-sm font-bold mr-1">MAD</span> {singleVehicleDetail.price}</span>
                   </div>
                   <div className="h-px bg-gray-200 my-1"></div>
                   <div className="flex justify-between items-center">
                     <span className="text-lg font-bold text-gray-900">Total Price:</span>
-                    <span className="text-2xl font-bold text-blue-600 flex items-center">
-                      <FaIndianRupeeSign className="text-xl"/> {calculateDays() * singleVehicleDetail.price}
-                    </span>
+                    <div className="flex items-center gap-1 text-2xl font-bold text-black">
+                      <span className="text-xl font-bold mr-1">MAD</span> 
+                      {calculateDays() * singleVehicleDetail.price}
+                    </div>
                   </div>
                 </div>
 
@@ -405,9 +494,41 @@ const VehicleDetails = () => {
                 <h1 className=" text-3xl font-bold">
                   {singleVehicleDetail.car_title}
                 </h1>
-                <p className="mt-4 text-justify">
-                  {singleVehicleDetail.car_description}.
+                <p className="mt-4 text-gray-600 leading-relaxed">
+                  {singleVehicleDetail.car_description
+                    ? singleVehicleDetail.car_description
+                    : <span className="italic text-gray-400">No description available for this vehicle.</span>
+                  }
                 </p>
+
+                {/* Interior image section */}
+                {singleVehicleDetail.image && singleVehicleDetail.image[1] && (
+                  <div className="mt-10">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="h-px flex-1 bg-gray-200" />
+                      <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Interior View
+                      </h2>
+                      <div className="h-px flex-1 bg-gray-200" />
+                    </div>
+                    <div className="relative rounded-2xl overflow-hidden shadow-lg border border-gray-100 group">
+                      <img
+                        src={singleVehicleDetail.image[1]}
+                        alt="Car Interior"
+                        className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+                        onError={e => { e.currentTarget.style.display = 'none'; }}
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                        <span className="text-white text-sm font-semibold tracking-wide">
+                          🚗 Inside the {singleVehicleDetail.name}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

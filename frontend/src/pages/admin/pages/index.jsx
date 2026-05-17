@@ -8,3 +8,6 @@ export {default as Editor} from '../pages/Editor.jsx'
 export {default as AllVehicles} from '../pages/AllVehicles.jsx'
 export {default as VenderVehicleRequests} from '../pages/VenderVehicleRequests.jsx'
 
+export {default as SocialMedia} from '../pages/SocialMedia.jsx'
+export {default as ContactInfo} from '../pages/ContactInfo.jsx'
+

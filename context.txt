@@ -524,3 +524,10 @@ COMMENT EXÉCUTER LE PROJET (HOW TO EXECUTE)
 4. Dossier Uploads
    - Le système nécessite un dossier de stockage pour les documents. Créez-le s'il n'existe pas :
      New-Item -ItemType Directory -Force -Path C:\bouzicars\uploads
+
+
+
+
+     \apache-maven-3.9.9\bin\mvn.cmd clean package 
+     $env:CATALINA_HOME = "C:\Users\UserDev\Desktop\carrr\car_rental\apache-tomcat-10.1.34"
+     .\apache-tomcat-10.1.34\bin\catalina.bat run

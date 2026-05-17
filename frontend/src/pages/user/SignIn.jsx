@@ -91,8 +91,16 @@ function SignIn() {
       const isAdmin = payload.role === 'ADMIN';
       const isUser = payload.role === 'USER';
       
-      const payloadData = { ...data, isAdmin, isUser, accessToken: token };
-
+      const userData = data.data?.user || {};
+      const payloadData = { 
+        ...userData,
+        username: userData.fullname,
+        phoneNumber: userData.phone,
+        profilePicture: userData.avatarPath ? `${BASE_URL}/api/uploads/${userData.avatarPath}` : null,
+        isAdmin, 
+        isUser, 
+        accessToken: token 
+      };
       if (isAdmin) {
         dispatch(signInSuccess(payloadData));
         dispatch(loadingEnd());

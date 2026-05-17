@@ -9,6 +9,8 @@ import com.bouzicars.exception.ConflictException;
 import com.bouzicars.mapper.UserMapper;
 import com.bouzicars.service.AuthService;
 import com.bouzicars.service.impl.AuthServiceImpl;
+import com.bouzicars.dao.UserDao;
+import com.bouzicars.dao.impl.UserDaoImpl;
 import com.bouzicars.util.JsonUtil;
 import com.bouzicars.validator.UserValidator;
 import jakarta.servlet.annotation.WebServlet;
@@ -28,10 +30,12 @@ public class AuthController extends HttpServlet {
 
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
     private AuthService authService;
+    private UserDao userDao;
 
     @Override
     public void init() {
         this.authService = new AuthServiceImpl();
+        this.userDao = new UserDaoImpl();
     }
 
     @Override
@@ -85,7 +89,10 @@ public class AuthController extends HttpServlet {
 
         String token = authService.login(request);
         
+        java.util.Optional<User> userOpt = userDao.findByEmail(request.getEmail());
+        Object userDto = userOpt.map(UserMapper::toDTO).orElse(null);
+
         JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
-            ApiResponse.success("Login successful", Map.of("token", token)));
+            ApiResponse.success("Login successful", Map.of("token", token, "user", userDto)));
     }
 }

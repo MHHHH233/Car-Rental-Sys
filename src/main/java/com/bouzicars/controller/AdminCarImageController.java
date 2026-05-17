@@ -58,31 +58,57 @@ public class AdminCarImageController extends HttpServlet {
         }
 
         Part imagePart = req.getPart("image");
-        if (imagePart == null || imagePart.getSize() == 0) {
+        Part insideImagePart = req.getPart("inside_image");
+        Part insuranceImagePart = req.getPart("insurance_image");
+        Part rcBookImagePart = req.getPart("rc_book_image");
+
+        boolean anyProvided = (imagePart != null && imagePart.getSize() > 0)
+            || (insideImagePart != null && insideImagePart.getSize() > 0)
+            || (insuranceImagePart != null && insuranceImagePart.getSize() > 0)
+            || (rcBookImagePart != null && rcBookImagePart.getSize() > 0);
+
+        if (!anyProvided) {
             JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST,
                 ApiErrorResponse.error("Bad Request", List.of("No image file provided")));
             return;
         }
 
-        String mimeType = imagePart.getContentType();
-        if (mimeType == null || (!mimeType.equals("image/jpeg") && !mimeType.equals("image/png"))) {
-            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST,
-                ApiErrorResponse.error("Bad Request", List.of("Only JPG and PNG images are allowed")));
-            return;
-        }
-
         try {
-            String storedFileName = fileStorageService.storeFile(imagePart);
-            boolean updated = voitureDao.updateImagePath(carId, storedFileName);
-            if (!updated) {
+            boolean updatedAny = false;
+            if (imagePart != null && imagePart.getSize() > 0) {
+                String mime = imagePart.getContentType();
+                if (mime != null && (mime.equals("image/jpeg") || mime.equals("image/png"))) {
+                    updatedAny = voitureDao.updateImagePath(carId, fileStorageService.storeFile(imagePart)) || updatedAny;
+                }
+            }
+            if (insideImagePart != null && insideImagePart.getSize() > 0) {
+                String mime = insideImagePart.getContentType();
+                if (mime != null && (mime.equals("image/jpeg") || mime.equals("image/png"))) {
+                    updatedAny = voitureDao.updateInsideImagePath(carId, fileStorageService.storeFile(insideImagePart)) || updatedAny;
+                }
+            }
+            if (insuranceImagePart != null && insuranceImagePart.getSize() > 0) {
+                String mime = insuranceImagePart.getContentType();
+                if (mime != null && (mime.equals("image/jpeg") || mime.equals("image/png"))) {
+                    updatedAny = voitureDao.updateInsuranceImagePath(carId, fileStorageService.storeFile(insuranceImagePart)) || updatedAny;
+                }
+            }
+            if (rcBookImagePart != null && rcBookImagePart.getSize() > 0) {
+                String mime = rcBookImagePart.getContentType();
+                if (mime != null && (mime.equals("image/jpeg") || mime.equals("image/png"))) {
+                    updatedAny = voitureDao.updateRcBookImagePath(carId, fileStorageService.storeFile(rcBookImagePart)) || updatedAny;
+                }
+            }
+
+            if (!updatedAny) {
                 JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_NOT_FOUND,
-                    ApiErrorResponse.error("Not Found", List.of("Car not found with id: " + carId)));
+                    ApiErrorResponse.error("Not Found", List.of("Car not found with id: " + carId + " or invalid image types")));
                 return;
             }
             JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK,
-                ApiResponse.success("Image uploaded successfully", storedFileName));
+                ApiResponse.success("Images uploaded successfully", null));
         } catch (Exception e) {
-            logger.error("Error uploading car image for carId={}: {}", carId, e.getMessage());
+            logger.error("Error uploading car images for carId={}: {}", carId, e.getMessage());
             JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                 ApiErrorResponse.error("Upload failed", List.of(e.getMessage())));
         }

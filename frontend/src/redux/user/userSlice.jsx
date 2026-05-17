@@ -68,6 +68,11 @@ const userSlice = createSlice({
     },
     setSingleOrderDetails:(state,action) => {
       state.singleOrderDetails = action.payload
+    },
+    setProfilePicture: (state, action) => {
+      if (state.currentUser) {
+        state.currentUser.profilePicture = action.payload;
+      }
     }
   },
 });
@@ -86,7 +91,8 @@ export const {
   setIsSweetAlert,
   setPageLoading,
   setIsOrderModalOpen,
-  setSingleOrderDetails
+  setSingleOrderDetails,
+  setProfilePicture,
 } = userSlice.actions;
 
 export default userSlice.reducer;

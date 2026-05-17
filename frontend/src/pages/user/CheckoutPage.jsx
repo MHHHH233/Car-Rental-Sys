@@ -3,7 +3,7 @@ import { MdCurrencyRupee, MdVerifiedUser, MdLocationOn, MdDateRange, MdOutlineFi
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FaIndianRupeeSign, FaGasPump } from "react-icons/fa6";
+import { FaGasPump } from "react-icons/fa6";
 import { TbManualGearbox } from "react-icons/tb";
 
 import TextField from "@mui/material/TextField";
@@ -306,15 +306,13 @@ const CheckoutPage = () => {
                 <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-lg text-sm text-slate-700">
                   <TbManualGearbox className="text-blue-500" /> <span className="capitalize">{singleVehicleDetail.transmition}</span>
                 </div>
-                <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-lg text-sm text-slate-700">
-                  <span className="font-semibold">{singleVehicleDetail.base_package}</span>
-                </div>
+
               </div>
 
               <div className="flex items-end justify-between border-t border-slate-100 pt-4">
                 <div className="text-sm text-slate-500">Rate per day</div>
                 <div className="text-2xl font-bold text-slate-900 flex items-center">
-                  <FaIndianRupeeSign className="text-lg mr-1"/> {singleVehicleDetail.price}
+                  <span className="text-lg mr-1 font-bold">MAD</span> {singleVehicleDetail.price}
                 </div>
               </div>
             </div>
@@ -556,16 +554,16 @@ const CheckoutPage = () => {
                   <div className="space-y-4 text-sm relative z-10 font-medium">
                     <div className="flex justify-between items-center text-slate-300">
                       <span>Rental Rate ({price} × {rentDays} days)</span>
-                      <span>₹{price * rentDays}</span>
+                      <span>MAD {price * rentDays}</span>
                     </div>
                     <div className="flex justify-between items-center text-slate-300">
                       <span>Service Fee & Shipping</span>
-                      <span>₹50.00</span>
+                      <span>MAD 50.00</span>
                     </div>
                     {discount > 0 && (
                       <div className="flex justify-between items-center text-green-400 font-semibold bg-green-400/10 p-2 rounded-lg -mx-2 px-2">
                         <span>Discount Applied (Promo Code)</span>
-                        <span>-₹{discount}.00</span>
+                        <span>-MAD {discount}.00</span>
                       </div>
                     )}
                     
@@ -574,7 +572,7 @@ const CheckoutPage = () => {
                     <div className="flex justify-between items-end">
                       <span className="text-base text-slate-200">Total Amount</span>
                       <div className="text-4xl font-black text-white flex items-center">
-                        <span className="text-2xl mr-1 font-medium text-slate-300">₹</span>{totalPrice}
+                        <span className="text-2xl mr-1 font-medium text-slate-300">MAD </span>{totalPrice}
                       </div>
                     </div>
                   </div>

@@ -70,15 +70,39 @@ public class AdminCarController extends HttpServlet {
             int id = Integer.parseInt(pathInfo.substring(1));
             String requestBody = req.getReader().lines().collect(Collectors.joining(System.lineSeparator()));
             Voiture updatedVoiture = JsonUtil.fromJson(requestBody, Voiture.class);
-            updatedVoiture.setId(id);
-
-            boolean success = voitureDao.update(updatedVoiture);
-            if (success) {
-                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
-                    ApiResponse.success("Car updated successfully", updatedVoiture));
-            } else {
+            
+            // Fetch existing to preserve fields like image_path
+            var existingOptional = voitureDao.findById(id);
+            if (existingOptional.isEmpty()) {
                 JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_NOT_FOUND, 
                     ApiErrorResponse.error("Not Found", List.of("Car not found to update.")));
+                return;
+            }
+            
+            Voiture existing = existingOptional.get();
+            // Update only the fields that come from the frontend edit form
+            if (updatedVoiture.getNom() != null) existing.setNom(updatedVoiture.getNom());
+            if (updatedVoiture.getBrand() != null) existing.setBrand(updatedVoiture.getBrand());
+            if (updatedVoiture.getMatricule() != null) existing.setMatricule(updatedVoiture.getMatricule());
+            if (updatedVoiture.getCapacite() > 0) existing.setCapacite(updatedVoiture.getCapacite());
+            if (updatedVoiture.getPrixActuel() != null) existing.setPrixActuel(updatedVoiture.getPrixActuel());
+            if (updatedVoiture.getGearbox() != null) existing.setGearbox(updatedVoiture.getGearbox());
+            if (updatedVoiture.getFuelType() != null) existing.setFuelType(updatedVoiture.getFuelType());
+            existing.setAirbag(updatedVoiture.isAirbag());
+            existing.setBluetooth(updatedVoiture.isBluetooth());
+            existing.setClimatisation(updatedVoiture.isClimatisation());
+            if (updatedVoiture.getDescription() != null) existing.setDescription(updatedVoiture.getDescription());
+            
+            // Ensure ID remains the same
+            existing.setId(id);
+
+            boolean success = voitureDao.update(existing);
+            if (success) {
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
+                    ApiResponse.success("Car updated successfully", existing));
+            } else {
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, 
+                    ApiErrorResponse.error("Internal Error", List.of("Failed to update car.")));
             }
         } catch (Exception e) {
             logger.error("Error updating car", e);

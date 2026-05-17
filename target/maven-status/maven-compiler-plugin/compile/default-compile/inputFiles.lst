@@ -1,4 +1,5 @@
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\entity\Voiture.java
+C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\controller\ProfileAvatarController.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\entity\User.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\service\impl\AuthServiceImpl.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\controller\AgenceController.java
@@ -39,6 +40,7 @@ C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\dao\Social
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\dao\VoitureDao.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\util\PaginationUtil.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\controller\AdminContactController.java
+C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\TestJson.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\dao\impl\LocationDaoImpl.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\dto\LoginRequest.java
 C:\Users\UserDev\Desktop\carrr\car_rental\src\main\java\com\bouzicars\dao\impl\LoyaltyDaoImpl.java
