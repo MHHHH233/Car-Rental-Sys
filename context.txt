@@ -495,3 +495,32 @@ BouziCars est une plateforme de location de voitures moderne avec :
 ✅ Base de données relationnelle bien structurée
 
 Valeur ajoutée : Rapidité de réservation, transparence, sécurité des documents, expérience utilisateur fluide, et fidélisation client.
+
+===========================================
+COMMENT EXÉCUTER LE PROJET (HOW TO EXECUTE)
+===========================================
+
+1. Base de données
+   - Assurez-vous que Microsoft SQL Server est lancé. Le projet est configuré pour utiliser une connexion via "Windows Authentication" sur localhost:1433 (base "db_bouzicars").
+
+2. Backend (Java API)
+   - Compilez le projet pour générer le fichier WAR (avec le maven local fourni) :
+     .\apache-maven-3.9.9\bin\mvn.cmd clean package
+   - Supprimez le dossier "ROOT" dans "apache-tomcat-10.1.34\webapps\" s'il existe.
+   - Copiez le fichier généré vers Tomcat :
+     Copy-Item .\target\bouzicars-api-1.0-SNAPSHOT.war -Destination .\apache-tomcat-10.1.34\webapps\ROOT.war
+   - Démarrez le serveur Tomcat (Port 8081 configuré) :
+     $env:CATALINA_HOME = "C:\Users\UserDev\Desktop\carrr\car_rental\apache-tomcat-10.1.34"
+     .\apache-tomcat-10.1.34\bin\catalina.bat run
+   - Le backend est maintenant accessible sur http://localhost:8081/api/
+
+3. Frontend (React / Vite)
+   - Ouvrez un nouveau terminal et naviguez dans le dossier "frontend".
+   - (Optionnel) Installez les dépendances avec `npm install`.
+   - Lancez le serveur de développement :
+     npm run dev
+   - L'application React est accessible sur http://localhost:5173/
+
+4. Dossier Uploads
+   - Le système nécessite un dossier de stockage pour les documents. Créez-le s'il n'existe pas :
+     New-Item -ItemType Directory -Force -Path C:\bouzicars\uploads

@@ -6,8 +6,11 @@ import com.bouzicars.dao.UserDao;
 import com.bouzicars.dao.impl.UserDaoImpl;
 import com.bouzicars.dto.ApiErrorResponse;
 import com.bouzicars.dto.ApiResponse;
+import com.bouzicars.dao.DocumentDao;
+import com.bouzicars.dao.impl.DocumentDaoImpl;
 import com.bouzicars.entity.Reservation;
 import com.bouzicars.entity.User;
+import com.bouzicars.entity.Document;
 import com.bouzicars.service.EmailService;
 import com.bouzicars.service.LoyaltyService;
 import com.bouzicars.util.JsonUtil;
@@ -31,6 +34,7 @@ public class AdminReservationController extends HttpServlet {
     private LoyaltyService loyaltyService;
     private EmailService emailService;
     private UserDao userDao;
+    private DocumentDao documentDao;
 
     @Override
     public void init() {
@@ -38,15 +42,26 @@ public class AdminReservationController extends HttpServlet {
         this.loyaltyService = new LoyaltyService();
         this.emailService = new EmailService();
         this.userDao = new UserDaoImpl();
+        this.documentDao = new DocumentDaoImpl();
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String pathInfo = req.getPathInfo();
         try {
-            // Admin fetches all reservations
-            List<Reservation> allReservations = reservationDao.findAll();
-            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
-                ApiResponse.success("All reservations fetched successfully", allReservations));
+            if (pathInfo == null || pathInfo.equals("/")) {
+                // Admin fetches all reservations
+                List<Reservation> allReservations = reservationDao.findAll();
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
+                    ApiResponse.success("All reservations fetched successfully", allReservations));
+            } else if (pathInfo.matches("^/\\d+/documents$")) {
+                int id = Integer.parseInt(pathInfo.split("/")[1]);
+                List<Document> docs = documentDao.findByReservationId(id);
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
+                    ApiResponse.success("Documents fetched successfully", docs));
+            } else {
+                resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            }
         } catch (Exception e) {
             logger.error("Error fetching all reservations", e);
             JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, 

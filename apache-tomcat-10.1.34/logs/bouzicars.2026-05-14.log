@@ -1,0 +1,520 @@
+2026-05-14 00:22:10.293 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-14 00:22:10.818 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-14 00:23:29.718 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:24:05.446 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:35:45.680 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/signout
+2026-05-14 00:35:51.655 [http-nio-8081-exec-9] WARN  c.b.controller.AuthController - Validation error during auth: No enum constant com.bouzicars.entity.Role.admin
+2026-05-14 00:35:53.043 [http-nio-8081-exec-10] WARN  c.b.controller.AuthController - Validation error during auth: No enum constant com.bouzicars.entity.Role.admin
+2026-05-14 00:38:33.831 [http-nio-8081-exec-1] ERROR c.b.controller.AuthController - Internal error during auth
+com.bouzicars.exception.ValidationException: A valid email address is required.
+	at com.bouzicars.validator.UserValidator.validateRegistration(UserValidator.java:46)
+	at com.bouzicars.controller.AuthController.handleRegister(AuthController.java:70)
+	at com.bouzicars.controller.AuthController.doPost(AuthController.java:45)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.middleware.RateLimitFilter.doFilter(RateLimitFilter.java:58)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:31)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 00:39:39.847 [http-nio-8081-exec-2] ERROR c.b.controller.AuthController - Internal error during auth
+com.bouzicars.exception.ValidationException: A valid email address is required.
+	at com.bouzicars.validator.UserValidator.validateRegistration(UserValidator.java:46)
+	at com.bouzicars.controller.AuthController.handleRegister(AuthController.java:70)
+	at com.bouzicars.controller.AuthController.doPost(AuthController.java:45)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.middleware.RateLimitFilter.doFilter(RateLimitFilter.java:58)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:31)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 00:41:26.275 [http-nio-8081-exec-3] ERROR c.b.controller.AuthController - Internal error during auth
+com.bouzicars.exception.ValidationException: A valid email address is required.
+	at com.bouzicars.validator.UserValidator.validateRegistration(UserValidator.java:46)
+	at com.bouzicars.controller.AuthController.handleRegister(AuthController.java:70)
+	at com.bouzicars.controller.AuthController.doPost(AuthController.java:45)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.middleware.RateLimitFilter.doFilter(RateLimitFilter.java:58)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:31)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 00:42:22.550 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/allBookings
+2026-05-14 00:43:04.947 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:43:30.426 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:43:39.262 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:47:18.570 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:48:49.725 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:51:55.573 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:52:28.070 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:52:29.296 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:52:30.031 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:52:36.571 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:52:55.040 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:53:11.538 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:53:12.278 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:53:13.669 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:53:23.535 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/signout
+2026-05-14 00:53:54.325 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 00:54:36.620 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 00:54:37.899 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/fetchVendorVehilceRequests
+2026-05-14 00:54:39.705 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/allBookings
+2026-05-14 01:02:32.977 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/allBookings
+2026-05-14 01:10:21.120 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:10:24.039 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/signout
+2026-05-14 01:10:30.801 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:10:45.705 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:10:48.585 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:17:43.960 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:18:01.805 [http-nio-8081-exec-5] WARN  c.b.controller.AuthController - Validation error during auth: Invalid email or password.
+2026-05-14 01:18:18.180 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:18:19.792 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/fetchVendorVehilceRequests
+2026-05-14 01:18:23.756 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/allBookings
+2026-05-14 01:19:21.806 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/fetchVendorVehilceRequests
+2026-05-14 01:19:24.865 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:19:26.563 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:20:22.930 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/addProduct
+2026-05-14 01:20:23.018 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:20:41.566 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:20:42.733 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:20:54.689 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:27:51.301 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:27:53.861 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:28:51.579 [http-nio-8081-exec-2] ERROR c.bouzicars.dao.impl.VoitureDaoImpl - Error saving voiture: Cannot insert the value NULL into column 'brand', table 'db_bouzicars.dbo.voiture'; column does not allow nulls. INSERT fails.
+2026-05-14 01:28:51.580 [http-nio-8081-exec-2] ERROR c.b.controller.AdminCarController - Error creating car
+java.lang.RuntimeException: Database error saving voiture
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:43)
+	at com.bouzicars.controller.AdminCarController.doPost(AdminCarController.java:51)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: Cannot insert the value NULL into column 'brand', table 'db_bouzicars.dbo.voiture'; column does not allow nulls. INSERT fails.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:259)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1695)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:648)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:567)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7675)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:4137)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:272)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:246)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeUpdate(SQLServerPreparedStatement.java:512)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at com.bouzicars.dao.impl.VoitureDaoImpl.save(VoitureDaoImpl.java:28)
+	... 31 common frames omitted
+2026-05-14 01:32:38.944 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:32:46.866 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:32:59.258 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 01:39:23.586 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/showVehicles
+2026-05-14 01:55:03.843 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 01:55:09.979 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 01:55:49.812 [http-nio-8081-exec-6] ERROR c.b.controller.ReservationController - Error creating reservation
+com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `java.time.LocalDateTime` from String "2026-05-14": Failed to deserialize java.time.LocalDateTime: (java.time.format.DateTimeParseException) Text '2026-05-14' could not be parsed at index 10
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 28] (through reference chain: com.bouzicars.entity.Reservation["dateDebut"])
+	at com.fasterxml.jackson.databind.exc.InvalidFormatException.from(InvalidFormatException.java:67)
+	at com.fasterxml.jackson.databind.DeserializationContext.weirdStringException(DeserializationContext.java:1958)
+	at com.fasterxml.jackson.databind.DeserializationContext.handleWeirdStringValue(DeserializationContext.java:1245)
+	at com.fasterxml.jackson.datatype.jsr310.deser.JSR310DeserializerBase._handleDateTimeException(JSR310DeserializerBase.java:176)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer._fromString(LocalDateTimeDeserializer.java:216)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer.deserialize(LocalDateTimeDeserializer.java:114)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer.deserialize(LocalDateTimeDeserializer.java:41)
+	at com.fasterxml.jackson.databind.deser.impl.MethodProperty.deserializeAndSet(MethodProperty.java:129)
+	at com.fasterxml.jackson.databind.deser.BeanDeserializer.vanillaDeserialize(BeanDeserializer.java:310)
+	at com.fasterxml.jackson.databind.deser.BeanDeserializer.deserialize(BeanDeserializer.java:177)
+	at com.fasterxml.jackson.databind.deser.DefaultDeserializationContext.readRootValue(DefaultDeserializationContext.java:342)
+	at com.fasterxml.jackson.databind.ObjectMapper._readMapAndClose(ObjectMapper.java:4899)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3846)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3814)
+	at com.bouzicars.util.JsonUtil.fromJson(JsonUtil.java:26)
+	at com.bouzicars.controller.ReservationController.doPost(ReservationController.java:91)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.time.format.DateTimeParseException: Text '2026-05-14' could not be parsed at index 10
+	at java.base/java.time.format.DateTimeFormatter.parseResolved0(DateTimeFormatter.java:2108)
+	at java.base/java.time.format.DateTimeFormatter.parse(DateTimeFormatter.java:2010)
+	at java.base/java.time.LocalDateTime.parse(LocalDateTime.java:494)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer._fromString(LocalDateTimeDeserializer.java:214)
+	... 41 common frames omitted
+2026-05-14 01:56:11.949 [http-nio-8081-exec-9] ERROR c.b.controller.ReservationController - Error creating reservation
+com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `java.time.LocalDateTime` from String "2026-05-14": Failed to deserialize java.time.LocalDateTime: (java.time.format.DateTimeParseException) Text '2026-05-14' could not be parsed at index 10
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 28] (through reference chain: com.bouzicars.entity.Reservation["dateDebut"])
+	at com.fasterxml.jackson.databind.exc.InvalidFormatException.from(InvalidFormatException.java:67)
+	at com.fasterxml.jackson.databind.DeserializationContext.weirdStringException(DeserializationContext.java:1958)
+	at com.fasterxml.jackson.databind.DeserializationContext.handleWeirdStringValue(DeserializationContext.java:1245)
+	at com.fasterxml.jackson.datatype.jsr310.deser.JSR310DeserializerBase._handleDateTimeException(JSR310DeserializerBase.java:176)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer._fromString(LocalDateTimeDeserializer.java:216)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer.deserialize(LocalDateTimeDeserializer.java:114)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer.deserialize(LocalDateTimeDeserializer.java:41)
+	at com.fasterxml.jackson.databind.deser.impl.MethodProperty.deserializeAndSet(MethodProperty.java:129)
+	at com.fasterxml.jackson.databind.deser.BeanDeserializer.vanillaDeserialize(BeanDeserializer.java:310)
+	at com.fasterxml.jackson.databind.deser.BeanDeserializer.deserialize(BeanDeserializer.java:177)
+	at com.fasterxml.jackson.databind.deser.DefaultDeserializationContext.readRootValue(DefaultDeserializationContext.java:342)
+	at com.fasterxml.jackson.databind.ObjectMapper._readMapAndClose(ObjectMapper.java:4899)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3846)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3814)
+	at com.bouzicars.util.JsonUtil.fromJson(JsonUtil.java:26)
+	at com.bouzicars.controller.ReservationController.doPost(ReservationController.java:91)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.time.format.DateTimeParseException: Text '2026-05-14' could not be parsed at index 10
+	at java.base/java.time.format.DateTimeFormatter.parseResolved0(DateTimeFormatter.java:2108)
+	at java.base/java.time.format.DateTimeFormatter.parse(DateTimeFormatter.java:2010)
+	at java.base/java.time.LocalDateTime.parse(LocalDateTime.java:494)
+	at com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer._fromString(LocalDateTimeDeserializer.java:214)
+	... 41 common frames omitted
+2026-05-14 01:58:10.239 [http-nio-8081-exec-7] WARN  c.b.controller.ReservationController - Validation error creating reservation
+java.lang.IllegalArgumentException: Reservation must be at least 1 day.
+	at com.bouzicars.service.ReservationService.createReservation(ReservationService.java:37)
+	at com.bouzicars.controller.ReservationController.doPost(ReservationController.java:94)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 01:58:28.750 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 02:03:25.164 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 02:04:29.538 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 02:06:45.776 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/getVehicleModels
+2026-05-14 02:06:53.733 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 02:07:19.462 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 02:08:17.075 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 02:10:29.180 [http-nio-8081-exec-10] ERROR c.b.c.DocumentUploadController - Error uploading document: 
+java.lang.IllegalArgumentException: Only JPG, PNG and PDF files are allowed.
+	at com.bouzicars.service.FileStorageService.storeFile(FileStorageService.java:51)
+	at com.bouzicars.controller.DocumentUploadController.doPost(DocumentUploadController.java:63)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 02:10:37.610 [pool-3-thread-1] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-14 19:15:33.728 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-14 19:15:34.389 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-14 19:56:37.505 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 19:57:08.784 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 19:57:38.158 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 19:57:49.510 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 19:58:03.364 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 20:06:14.153 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 20:07:55.437 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 20:10:12.767 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 20:10:18.495 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 20:19:09.249 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 20:19:43.529 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-14 20:22:29.594 [http-nio-8081-exec-10] WARN  c.b.controller.ReservationController - Validation error creating reservation
+java.lang.IllegalArgumentException: This car is already reserved during the selected dates.
+	at com.bouzicars.service.ReservationService.createReservation(ReservationService.java:53)
+	at com.bouzicars.controller.ReservationController.doPost(ReservationController.java:94)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 20:22:46.791 [http-nio-8081-exec-8] WARN  c.b.controller.ReservationController - Validation error creating reservation
+java.lang.IllegalArgumentException: This car is already reserved during the selected dates.
+	at com.bouzicars.service.ReservationService.createReservation(ReservationService.java:53)
+	at com.bouzicars.controller.ReservationController.doPost(ReservationController.java:94)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 20:27:29.741 [http-nio-8081-exec-6] WARN  c.b.controller.ReservationController - Validation error creating reservation
+java.lang.IllegalArgumentException: This car is already reserved during the selected dates.
+	at com.bouzicars.service.ReservationService.createReservation(ReservationService.java:53)
+	at com.bouzicars.controller.ReservationController.doPost(ReservationController.java:94)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:64)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at com.bouzicars.filter.CorsFilter.doFilter(CorsFilter.java:38)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:663)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-14 20:41:27.251 [pool-2-thread-1] INFO  com.bouzicars.service.EmailService - Email sent successfully to bobomi@mailinator.com
+2026-05-14 20:41:32.155 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles

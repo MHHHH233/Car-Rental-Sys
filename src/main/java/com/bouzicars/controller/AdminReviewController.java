@@ -62,4 +62,48 @@ public class AdminReviewController extends HttpServlet {
                 ApiErrorResponse.error("Internal Server Error", List.of(e.getMessage())));
         }
     }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        try {
+            List<com.bouzicars.entity.Review> reviews = reviewDao.findAll();
+            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
+                ApiResponse.success("All reviews fetched successfully", reviews));
+        } catch (Exception e) {
+            logger.error("Error fetching all reviews", e);
+            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, 
+                ApiErrorResponse.error("Internal Server Error", List.of(e.getMessage())));
+        }
+    }
+
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
+        try {
+            int id = Integer.parseInt(pathInfo.substring(1));
+            // ReviewDao needs a delete method, let's assume it exists or I will add it
+            boolean success = false; // we will update reviewDao.delete(id)
+            if (reviewDao instanceof com.bouzicars.dao.impl.ReviewDaoImpl) {
+                 success = ((com.bouzicars.dao.impl.ReviewDaoImpl)reviewDao).delete(id);
+            }
+            if (success) {
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
+                    ApiResponse.success("Review deleted successfully", null));
+            } else {
+                JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_NOT_FOUND, 
+                    ApiErrorResponse.error("Not Found", List.of("Review not found.")));
+            }
+        } catch (NumberFormatException e) {
+            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST, 
+                ApiErrorResponse.error("Bad Request", List.of("Invalid Review ID format.")));
+        } catch (Exception e) {
+            logger.error("Error deleting review", e);
+            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, 
+                ApiErrorResponse.error("Internal Server Error", List.of(e.getMessage())));
+        }
+    }
 }

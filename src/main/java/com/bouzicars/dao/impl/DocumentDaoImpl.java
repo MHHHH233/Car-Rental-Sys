@@ -71,6 +71,19 @@ public class DocumentDaoImpl implements DocumentDao {
     }
 
     @Override
+    public List<Document> findAll() {
+        List<Document> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM documents ORDER BY uploaded_at DESC");
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) list.add(mapRow(rs));
+        } catch (SQLException e) {
+            logger.error("Error fetching all documents", e);
+        }
+        return list;
+    }
+
+    @Override
     public boolean updateVerificationStatus(int id, boolean verified) {
         String sql = "UPDATE documents SET verified = ? WHERE id = ?";
         try (Connection conn = DatabaseConfig.getConnection();

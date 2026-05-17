@@ -1,0 +1,27 @@
+2026-05-15 12:18:14.061 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-15 12:18:14.614 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-15 12:36:32.426 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:36:46.071 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:39:37.978 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:39:45.185 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:40:14.570 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:40:23.194 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:44:31.139 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:46:09.612 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-15 12:46:10.097 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-15 12:46:58.715 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-15 12:46:59.275 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-15 12:47:28.301 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:58:31.202 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 12:58:44.135 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/user/findBookingsOfUser
+2026-05-15 13:29:46.700 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 13:30:19.859 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 13:34:14.348 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 13:34:43.915 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/user/findBookingsOfUser
+2026-05-15 13:35:16.922 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 15:16:37.134 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h37m36s741ms328µs600ns).
+2026-05-15 16:20:38.007 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 16:20:58.492 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-15 17:37:07.353 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h4m58s961ms534µs900ns).
+2026-05-15 17:44:51.971 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m14s560ms850µs100ns).
+2026-05-15 17:46:02.234 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles

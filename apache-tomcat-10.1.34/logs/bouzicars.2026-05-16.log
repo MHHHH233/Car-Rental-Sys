@@ -1,0 +1,4 @@
+2026-05-16 11:37:21.973 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-16 11:37:22.561 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-16 11:40:50.847 [http-nio-8081-exec-9] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-16 11:45:18.921 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles

@@ -1,2 +1,23 @@
-2026-05-12 22:31:10.654 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
-2026-05-12 22:31:11.588 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 10:44:41.680 [main] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 10:44:42.543 [main] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.
+2026-05-17 10:45:27.762 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 10:54:24.257 [http-nio-8081-exec-1] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/user/findBookingsOfUser
+2026-05-17 10:54:27.387 [pool-3-thread-1] INFO  com.bouzicars.service.EmailService - Email sent successfully to lolaxo@mailinator.com
+2026-05-17 10:54:30.444 [http-nio-8081-exec-2] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/user/findBookingsOfUser
+2026-05-17 10:54:32.673 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/user/findBookingsOfUser
+2026-05-17 10:54:52.906 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/user/findBookingsOfUser
+2026-05-17 10:55:23.135 [http-nio-8081-exec-7] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/user/findBookingsOfUser
+2026-05-17 11:10:05.228 [pool-3-thread-2] INFO  com.bouzicars.service.EmailService - Email sent successfully to bobomi@mailinator.com
+2026-05-17 13:20:58.576 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/reservations
+2026-05-17 13:21:58.156 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/reservations
+2026-05-17 13:22:07.572 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/reservations
+2026-05-17 13:22:30.259 [http-nio-8081-exec-8] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/reservations
+2026-05-17 13:23:26.249 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 13:24:16.809 [http-nio-8081-exec-3] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/reservations
+2026-05-17 13:24:31.531 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/user/listAllVehicles
+2026-05-17 13:24:45.851 [http-nio-8081-exec-10] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/reservations
+2026-05-17 13:24:54.416 [http-nio-8081-exec-6] WARN  c.b.filter.JwtAuthenticationFilter - Expired or invalid JWT token for path: /api/reservations
+2026-05-17 14:11:47.704 [http-nio-8081-exec-5] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/auth/login
+2026-05-17 14:11:47.781 [http-nio-8081-exec-4] WARN  c.b.filter.JwtAuthenticationFilter - Missing or invalid Authorization header for path: /api/admin/reservations
+2026-05-17 14:14:57.458 [Catalina-utility-1] INFO  c.b.config.AppContextListener - BouziCars Application Starting up...
+2026-05-17 14:14:57.689 [Catalina-utility-1] INFO  c.b.config.AppContextListener - Database connection pool initialized successfully.

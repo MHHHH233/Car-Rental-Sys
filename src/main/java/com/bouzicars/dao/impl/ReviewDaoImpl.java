@@ -66,6 +66,19 @@ public class ReviewDaoImpl implements ReviewDao {
         }
     }
 
+    @Override
+    public boolean delete(int id) {
+        String sql = "DELETE FROM reviews WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            logger.error("Error deleting review", e);
+            return false;
+        }
+    }
+
     private List<Review> fetchList(String sql) {
         List<Review> list = new ArrayList<>();
         try (Connection conn = DatabaseConfig.getConnection();

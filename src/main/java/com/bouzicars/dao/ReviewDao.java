@@ -8,4 +8,5 @@ public interface ReviewDao {
     List<Review> findVisibleReviews();
     List<Review> findAll();
     boolean updateVisibility(int id, boolean shows);
+    boolean delete(int id);
 }

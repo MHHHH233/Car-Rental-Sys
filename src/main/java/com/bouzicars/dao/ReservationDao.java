@@ -12,4 +12,5 @@ public interface ReservationDao {
     List<Reservation> findAll();
     boolean updateStatus(int id, String status);
     boolean hasOverlappingReservations(int voitureId, LocalDateTime start, LocalDateTime end);
+    List<Reservation> findByVoitureId(int voitureId);
 }

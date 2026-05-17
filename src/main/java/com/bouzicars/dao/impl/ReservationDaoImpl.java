@@ -72,6 +72,11 @@ public class ReservationDaoImpl implements ReservationDao {
     }
 
     @Override
+    public List<Reservation> findByVoitureId(int voitureId) {
+        return fetchReservations("SELECT * FROM reservation WHERE voiture_id = ? AND order_status NOT IN ('CANCELLED', 'REJECTED') ORDER BY date_debut ASC", voitureId);
+    }
+
+    @Override
     public List<Reservation> findAll() {
         return fetchReservations("SELECT * FROM reservation ORDER BY created_at DESC", null);
     }

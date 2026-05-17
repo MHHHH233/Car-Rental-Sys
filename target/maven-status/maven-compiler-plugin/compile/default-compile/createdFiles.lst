@@ -15,6 +15,7 @@ com\bouzicars\dto\ApiResponse.class
 com\bouzicars\controller\CarController.class
 com\bouzicars\dao\ReviewDao.class
 com\bouzicars\dao\NotificationDao.class
+com\bouzicars\controller\AdminSocialMediaController.class
 com\bouzicars\dao\impl\ContactDaoImpl.class
 com\bouzicars\exception\ValidationException.class
 com\bouzicars\config\DatabaseConfig.class
@@ -33,6 +34,7 @@ com\bouzicars\controller\AdminReservationController.class
 com\bouzicars\dao\impl\NotificationDaoImpl.class
 com\bouzicars\validator\ReservationValidator.class
 com\bouzicars\dao\impl\ReviewDaoImpl.class
+com\bouzicars\dao\LocationDao.class
 com\bouzicars\mapper\UserMapper.class
 com\bouzicars\dao\ContactDao.class
 com\bouzicars\entity\Voiture.class
@@ -51,6 +53,7 @@ com\bouzicars\service\ReservationService.class
 com\bouzicars\controller\AdminReviewController.class
 com\bouzicars\entity\Document.class
 com\bouzicars\service\LoyaltyService.class
+com\bouzicars\controller\LocationController.class
 com\bouzicars\dao\LoyaltyDao.class
 com\bouzicars\controller\AdminCarController.class
 com\bouzicars\dto\RegisterRequest.class
@@ -58,13 +61,17 @@ com\bouzicars\dao\impl\AgenceDaoImpl.class
 com\bouzicars\dao\VoitureDao.class
 com\bouzicars\dao\AgenceDao.class
 com\bouzicars\dao\impl\SocialMediaDaoImpl.class
+com\bouzicars\entity\Location.class
 com\bouzicars\filter\CorsFilter.class
 com\bouzicars\controller\AdminAnalyticsController.class
 com\bouzicars\controller\FileServeController.class
+com\bouzicars\controller\SocialMediaController.class
 com\bouzicars\util\PaginationUtil.class
 com\bouzicars\dao\DocumentDao.class
+com\bouzicars\controller\AdminContactController.class
 com\bouzicars\controller\UserProfileController.class
 com\bouzicars\service\EmailService.class
+com\bouzicars\dao\impl\LocationDaoImpl.class
 com\bouzicars\dao\SocialMediaDao.class
 com\bouzicars\entity\Notification.class
 com\bouzicars\entity\Review.class
@@ -76,3 +83,4 @@ com\bouzicars\validator\UserValidator.class
 com\bouzicars\entity\Role.class
 com\bouzicars\controller\AdminCarImageController.class
 com\bouzicars\service\EmailService$1.class
+com\bouzicars\controller\AdminDocumentController.class

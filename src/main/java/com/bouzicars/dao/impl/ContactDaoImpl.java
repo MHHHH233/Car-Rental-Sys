@@ -33,4 +33,41 @@ public class ContactDaoImpl implements ContactDao {
         }
         return c;
     }
+
+    @Override
+    public java.util.List<Contact> findAll() {
+        java.util.List<Contact> list = new java.util.ArrayList<>();
+        String sql = "SELECT * FROM contact ORDER BY created_at DESC";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                Contact c = new Contact();
+                c.setId(rs.getInt("id"));
+                c.setName(rs.getString("name"));
+                c.setEmail(rs.getString("email"));
+                c.setPhone(rs.getString("phone"));
+                c.setMessage(rs.getString("message"));
+                Timestamp createdAt = rs.getTimestamp("created_at");
+                if (createdAt != null) c.setCreatedAt(createdAt.toLocalDateTime());
+                list.add(c);
+            }
+        } catch (SQLException e) {
+            logger.error("Error fetching all contacts", e);
+        }
+        return list;
+    }
+
+    @Override
+    public boolean delete(int id) {
+        String sql = "DELETE FROM contact WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            logger.error("Error deleting contact", e);
+            return false;
+        }
+    }
 }

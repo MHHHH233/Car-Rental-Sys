@@ -67,7 +67,7 @@ public class JwtAuthenticationFilter implements Filter {
     private boolean isPublicEndpoint(String path) {
         return path.endsWith("/api/login")
                || path.endsWith("/api/register")
-               || path.matches(".*/api/cars(/\\d+)?$")
+               || path.matches(".*/api/cars(/\\d+)?(/reservations)?$")
                || path.endsWith("/api/agences")
                || path.endsWith("/api/contact")
                || path.matches(".*/api/reviews(/\\d+)?$")

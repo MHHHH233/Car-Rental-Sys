@@ -5,6 +5,9 @@ import com.bouzicars.dao.impl.VoitureDaoImpl;
 import com.bouzicars.dto.ApiErrorResponse;
 import com.bouzicars.dto.ApiResponse;
 import com.bouzicars.entity.Voiture;
+import com.bouzicars.entity.Reservation;
+import com.bouzicars.dao.ReservationDao;
+import com.bouzicars.dao.impl.ReservationDaoImpl;
 import com.bouzicars.util.JsonUtil;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -22,10 +25,12 @@ public class CarController extends HttpServlet {
 
     private static final Logger logger = LoggerFactory.getLogger(CarController.class);
     private VoitureDao voitureDao;
+    private ReservationDao reservationDao;
 
     @Override
     public void init() {
         this.voitureDao = new VoitureDaoImpl();
+        this.reservationDao = new ReservationDaoImpl();
     }
 
     @Override
@@ -39,21 +44,34 @@ public class CarController extends HttpServlet {
                 JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
                     ApiResponse.success("Available cars fetched successfully", availableCars));
             } else {
-                // Fetch car by ID
-                try {
-                    int id = Integer.parseInt(pathInfo.substring(1));
-                    Optional<Voiture> voiture = voitureDao.findById(id);
-                    
-                    if (voiture.isPresent()) {
+                // Check if it's requesting reservations
+                if (pathInfo.endsWith("/reservations")) {
+                    try {
+                        int id = Integer.parseInt(pathInfo.split("/")[1]);
+                        List<Reservation> reservations = reservationDao.findByVoitureId(id);
                         JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
-                            ApiResponse.success("Car fetched successfully", voiture.get()));
-                    } else {
-                        JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_NOT_FOUND, 
-                            ApiErrorResponse.error("Not Found", List.of("Car with ID " + id + " not found.")));
+                            ApiResponse.success("Reservations fetched successfully", reservations));
+                    } catch (NumberFormatException e) {
+                        JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST, 
+                            ApiErrorResponse.error("Bad Request", List.of("Invalid car ID format.")));
                     }
-                } catch (NumberFormatException e) {
-                    JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST, 
-                        ApiErrorResponse.error("Bad Request", List.of("Invalid car ID format.")));
+                } else {
+                    // Fetch car by ID
+                    try {
+                        int id = Integer.parseInt(pathInfo.substring(1));
+                        Optional<Voiture> voiture = voitureDao.findById(id);
+                        
+                        if (voiture.isPresent()) {
+                            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_OK, 
+                                ApiResponse.success("Car fetched successfully", voiture.get()));
+                        } else {
+                            JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_NOT_FOUND, 
+                                ApiErrorResponse.error("Not Found", List.of("Car with ID " + id + " not found.")));
+                        }
+                    } catch (NumberFormatException e) {
+                        JsonUtil.sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST, 
+                            ApiErrorResponse.error("Bad Request", List.of("Invalid car ID format.")));
+                    }
                 }
             }
         } catch (Exception e) {
